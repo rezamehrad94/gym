@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تمرین">
+<title>تمرین رضا</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#2e5090">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1a1f2b;--mut:#6b7385;--ac:#2e5090;--acx:#fff;--ok:#1f9d63;--bd:#dde2ec;--warn:#c2571a;--red:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a202c;--tx:#eef1f7;--mut:#98a2b8;--ac:#6d9bf0;--acx:#0d1320;--ok:#3ccf8e;--bd:#2a3244;--warn:#f0935a;--red:#ef6a5b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a202c;--tx:#eef1f7;--mut:#98a2b8;--ac:#6d9bf0;--acx:#0d1320;--ok:#3ccf8e;--bd:#2a3244;--warn:#f0935a;--red:#ef6a5b;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Vazirmatn",Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding:12px 12px 120px;max-width:560px;margin:0 auto}
+select,button,input,textarea{font:inherit;color:inherit}
+select,input,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;width:100%}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px}.bar select{width:auto}
+.tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:60px;padding:10px 4px;border-radius:12px;border:1px solid var(--bd);background:var(--card);text-align:center;font-size:14px;cursor:pointer}
+.tab.on{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700}
+.mini{padding:7px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:13px}.mini.on{background:var(--ac);color:var(--acx)}
+.note{font-size:12px;color:var(--mut);margin:6px 2px 10px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}.card.done,.card.act{border-color:var(--ok)}
+.top{display:flex;gap:10px;align-items:center}
+.ic{font-size:24px;width:42px;height:42px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.nm{font-weight:700;font-size:15px}.en{font-size:12px;color:var(--mut);direction:ltr;text-align:right}
+.tag{font-size:11px;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:2px 6px;white-space:nowrap}
+.ctl{display:flex;gap:4px}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.row input{text-align:center;font-size:16px;padding:10px;min-width:0}
+.sl{width:44px;flex:none}.lb{font-size:11px;color:var(--mut);display:block;margin:8px 0 3px}
+.hint{font-size:11px;color:var(--mut);margin:4px 2px 0}
+.chk{flex:none;width:46px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);font-size:20px;cursor:pointer;color:var(--mut)}.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn{width:100%;padding:13px;border-radius:12px;border:0;background:var(--ac);color:var(--acx);font-weight:700;font-size:15px;margin-top:8px;cursor:pointer}.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}.btn.dng{background:var(--red);color:#fff}
+#timer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:10px;z-index:5}#timer.on{display:flex}
+#tm{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;min-width:78px}#tl{flex:1;font-size:12px;color:var(--mut)}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}#md.on{display:flex}
+.mb{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.prog{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--ok);width:0}
+.h{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}
+</style>
+</head>
+<body>
+<div class="tabs" id="nav"></div>
+<div id="view"></div>
+<div id="timer"><span id="tm">00:00</span><span id="tl">استراحت</span><button class="mini" id="m15">+۱۵</button><button class="mini" id="sk">رد کن</button></div>
+<div id="md"></div>
+<script>
+var CS=[["جلسه ۱",[["پرس سینه هالتر","Barbell Bench Press","🏋️"],["النج هالتر درجا (تناوبی)","Alternating Barbell Lunge","🦵"],["نشر از جانب دمبل","Dumbbell Lateral Raise","💪"],["جلو بازو دمبل تناوبی","Alternating Dumbbell Curl","💪"],["پشت پا خوابیده","Lying Leg Curl","🦵"],["زیر بغل قایقی دست معکوس","Reverse-Grip Row","🚣"],["پشت بازو هالتر خوابیده","Lying Barbell Triceps Extension","💪"]]],
+["جلسه ۲",[["اسکوات اسمیت","Smith Machine Squat","🦵"],["سرشانه پرس دمبل","Dumbbell Shoulder Press","💪"],["شکم کرانچ خوابیده","Lying Crunch","🔥"],["زیر بغل هالتر خم","Bent-Over Barbell Row","🚣"],["پشت پا هالتر","Barbell Hamstring (Stiff-Leg Deadlift)","🦵"],["جلو بازو هالتر الری","Preacher / Larry Scott Curl","💪"],["شنا سوئدی","Push-Up","🏋️"]]],
+["جلسه ۳",[["زیر بغل سیم‌کش دست باز از جلو","Wide-Grip Lat Pulldown","🚣"],["جلو پا","Leg Extension","🦵"],["کراس اوور از پایین","Low Cable Crossover","🏋️"],["زیر شکم خوابیده پا صاف","Lying Straight-Leg Raise","🔥"],["جلو بازو هالتر","Barbell Curl","💪"],["شنا الماسی","Diamond Push-Up","🏋️"],["پهلو کرانچ","Side Crunch","🔥"]]]];
+var SS=[["جلسه ۱ - سینه و سرشانه",[["پرس سینه دستگاه","Chest Press Machine","🏋️",4],["پرس بالا سینه دستگاه","Incline Chest Press","🏋️",3],["نشر جانب دمبل","Lateral Raise","💪",3],["پرس سرشانه دستگاه","Shoulder Press Machine","💪",3]]],["جلسه ۲ - پا و پشت",[["پرس پا دستگاه","Leg Press","🦵",4],["زیربغل سیم‌کش","Lat Pulldown","🚣",4],["زیربغل قایقی دستگاه","Seated Row","🚣",3],["جلو بازو دستگاه","Bicep Curl","💪",3]]]];
+function X(a,id){return{id:id,n:a[0],en:a[1],ic:a[2],sets:a[3]||3,reps:"8-12",rest:90}}
+function seed(){return{progs:[{id:"p1",name:"دوره ۱ (معمولی)",type:"std",sessions:SS.map(function(s,i){return{id:"n"+i,name:s[0],ex:s[1].map(function(a,j){return X(a,"n"+i+"e"+j)})}})},{id:"p2",name:"دوره ۲ (دورانی تا ناتوانی)",type:"cir",rounds:3,restEx:60,restRound:240,sessions:CS.map(function(s,i){return{id:"c"+i,name:s[0],ex:s[1].map(function(a,j){return X(a,"c"+i+"e"+j)})}})}],pid:"p2",si:0,week:1,r:0,logs:{},hist:[],tab:"w",edit:false}}
+var st;try{st=JSON.parse(localStorage.getItem("gym2"))}catch(e){}
+if(!st||!st.progs){st=seed();try{var o=JSON.parse(localStorage.getItem("gym1"));if(o&&o.logs){for(var k in o.logs){var q=k.split("-");st.logs["p2|"+q[0]+"|c"+q[1]+"|c"+q[1]+"e"+q[3]+"|"+q[2]]=o.logs[k]}(o.hist||[]).forEach(function(h){st.hist.push({d:h.d,p:"دوره ۲",s:"جلسه "+(h.s+1),w:h.w,vol:h.vol})});st.week=o.week||1}}catch(e){}}
+function $(i){return document.getElementById(i)}
+function U(){return Math.random().toString(36).slice(2,8)}
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function save(){try{localStorage.setItem("gym2",JSON.stringify(st))}catch(e){}}
+function sv(){save();render()}
+function cp(){return st.progs.filter(function(p){return p.id===st.pid})[0]||st.progs[0]}
+function cs(){var p=cp();if(st.si>=p.sessions.length)st.si=0;return p.sessions[st.si]}
+function LK(e,u,w){return cp().id+"|"+(w||st.week)+"|"+cs().id+"|"+e.id+"|"+u}
+function prev(e,u){for(var w=st.week-1;w>=1;w--){var l=st.logs[LK(e,u,w)];if(l&&l.w&&l.r)return "هفته "+w+": "+l.w+" × "+l.r}return ""}
+function R(e,i,u,lb){var k=LK(e,u),l=st.logs[k]||{},hn=prev(e,u);return '<div class="row">'+(lb?'<span class="lb sl">'+lb+"</span>":"")+'<input inputmode="decimal" placeholder="کیلو" data-k="'+k+'" data-f="w" value="'+E(l.w)+'"><input inputmode="numeric" placeholder="تکرار" data-k="'+k+'" data-f="r" value="'+E(l.r)+'"><button class="chk'+(l.d?" on":"")+'" data-a="chk" data-i="'+i+'" data-u="'+u+'">✓</button></div>'+(hn?'<div class="hint">'+hn+"</div>":"")}
+function W(){var p=cp(),s=cs(),cir=p.type==="cir",h='<div class="bar"><b>'+E(p.name)+'</b><span><select id="wk">';
+for(var w=1;w<=16;w++)h+='<option value="'+w+'"'+(w===st.week?" selected":"")+">هفته "+w+"</option>";
+h+='</select> <button class="mini'+(st.edit?" on":"")+'" data-a="ed">✏️ ویرایش</button></span></div><div class="tabs">';
+p.sessions.forEach(function(x,i){h+='<div class="tab'+(i===st.si?" on":"")+'" data-a="ss" data-i="'+i+'">'+E(x.name)+"</div>"});
+if(st.edit)h+='<div class="tab" data-a="adds">＋ جلسه</div>';
+h+="</div>";
+if(st.edit)h+='<div class="tabs"><button class="mini" data-a="rns">تغییر نام جلسه</button><button class="mini" data-a="dels">حذف جلسه</button></div>';
+if(cir&&!st.edit){h+='<div class="tabs">';for(var r=0;r<p.rounds;r++)h+='<div class="tab'+(r===st.r?" on":"")+'" data-a="rr" data-i="'+r+'">دور '+(r+1)+"</div>";h+='</div><div class="note">حرکات پشت سر هم با '+p.restEx+" ثانیه استراحت؛ بعد از آخرین حرکت "+Math.round(p.restRound/60*10)/10+" دقیقه استراحت. هر حرکت تا ناتوانی کامل.</div>"}
+if(!st.edit)h+='<div class="prog"><i></i></div>';
+if(!s.ex.length)h+='<div class="note">این جلسه حرکتی ندارد. دکمه «ویرایش» را بزن و حرکت اضافه کن.</div>';
+s.ex.forEach(function(e,i){var d=cir&&(st.logs[LK(e,st.r)]||{}).d;
+h+='<div class="card'+(d?" done":"")+'"><div class="top"><div class="ic">'+E(e.ic)+'</div><div style="flex:1;min-width:0"><div class="nm">'+(i+1)+". "+E(e.n)+'</div><div class="en">'+E(e.en)+"</div></div>"+(st.edit?'<span class="ctl"><button class="mini" data-a="up" data-i="'+i+'">↑</button><button class="mini" data-a="dn" data-i="'+i+'">↓</button><button class="mini" data-a="ex" data-i="'+i+'">✏️</button></span>':'<span class="tag">'+(cir?"تا ناتوانی":e.sets+" × "+E(e.reps))+"</span>")+"</div>";
+if(!st.edit){if(cir)h+=R(e,i,st.r,"");else{for(var u=0;u<e.sets;u++)h+=R(e,i,u,"ست "+(u+1));h+='<div class="tabs"><button class="mini" data-a="as" data-i="'+i+'">＋ ست</button><button class="mini" data-a="rs" data-i="'+i+'">− ست</button><span class="lb" style="margin:auto">استراحت '+e.rest+" ثانیه</span></div>"}}
+h+="</div>"});
+if(st.edit)h+='<button class="btn sec" data-a="ex" data-i="-1">＋ حرکت جدید</button>';else if(s.ex.length)h+='<button class="btn" data-a="fin">پایان جلسه و ثبت</button>';
+return h}
+function P(){var h='<div class="note">دوره‌ات را انتخاب کن یا دوره جدید بساز. «معمولی»: هر حرکت چند ست دارد. «دورانی»: چند دور پشت سر هم تا ناتوانی.</div>';
+st.progs.forEach(function(p,i){h+='<div class="card'+(p.id===st.pid?" act":"")+'"><div class="top"><div style="flex:1"><div class="nm">'+E(p.name)+'</div><div class="en" style="direction:rtl;text-align:right">'+(p.type==="cir"?"دورانی · "+p.rounds+" دور":"معمولی")+" · "+p.sessions.length+' جلسه</div></div><span class="ctl"><button class="mini'+(p.id===st.pid?" on":"")+'" data-a="pa" data-i="'+i+'">'+(p.id===st.pid?"فعال":"انتخاب")+'</button><button class="mini" data-a="pr" data-i="'+i+'">گزارش</button><button class="mini" data-a="pe" data-i="'+i+'">✏️</button></span></div></div>'});
+return h+'<button class="btn" data-a="pn">＋ دوره جدید</button><button class="btn sec" data-a="bk">پشتیبان‌گیری / بازیابی</button>'}
+function H(){if(!st.hist.length)return '<div class="note">هنوز جلسه‌ای ثبت نشده. بعد از هر تمرین «پایان جلسه و ثبت» را بزن.</div>';return st.hist.slice().reverse().slice(0,60).map(function(h){return '<div class="h"><span>'+E(h.d)+" · "+E(h.p)+" · "+E(h.s)+" · هفته "+h.w+"</span><span>"+(h.n?h.n+" ست · ":"")+h.vol+" کیلو</span></div>"}).join("")}
+function render(){var n=$("nav");n.innerHTML="";[["w","تمرین"],["p","دوره‌ها"],["b","بدن"],["f","غذا"],["h","تاریخچه"]].forEach(function(t){n.innerHTML+='<div class="tab'+(st.tab===t[0]?" on":"")+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+"</div>"});$("view").innerHTML=({w:W,p:P,b:B,f:F,h:H})[st.tab]();upd()}
+function upd(){var b=document.querySelector(".prog i");if(!b||st.tab!=="w")return;var p=cp(),s=cs(),t=0,d=0;s.ex.forEach(function(e){if(p.type==="cir"){t++;if((st.logs[LK(e,st.r)]||{}).d)d++}else for(var u=0;u<e.sets;u++){t++;if((st.logs[LK(e,u)]||{}).d)d++}});b.style.width=(t?d/t*100:0)+"%"}
+function M(t,f,ok,o){o=o||{};var m=$("md"),h='<div class="mb"><b>'+t+"</b>"+(o.msg?'<div class="note">'+o.msg+"</div>":"");
+f.forEach(function(x){h+='<label class="lb">'+x.l+"</label>"+(x.t==="sel"?'<select id="f_'+x.k+'">'+x.o.map(function(q){return'<option value="'+q[0]+'"'+(q[0]===x.v?" selected":"")+">"+q[1]+"</option>"}).join("")+"</select>":x.t==="ta"?'<textarea id="f_'+x.k+'" rows="12">'+E(x.v)+"</textarea>":'<input id="f_'+x.k+'" '+(x.t==="num"?'inputmode="decimal" ':x.t==="date"?'type="date" ':"")+'value="'+E(x.v)+'">')});
+h+='<button class="btn" id="mo">'+(o.okl||"ذخیره")+"</button>"+(o.del?'<button class="btn dng" id="mx">'+o.del[0]+"</button>":"")+'<button class="btn sec" id="mc">انصراف</button></div>';
+m.innerHTML=h;m.className="on";$("mc").onclick=function(){m.className=""};
+$("mo").onclick=function(){var r={};f.forEach(function(x){r[x.k]=x.t==="num"?D2($("f_"+x.k).value):$("f_"+x.k).value});m.className="";ok(r)};
+if(o.del)$("mx").onclick=function(){m.className="";o.del[1]()}}
+function EM(i){var p=cp(),s=cs(),n=i<0,e=n?{id:U(),n:"",en:"",ic:"🏋️",sets:3,reps:"8-12",rest:90}:s.ex[i],f=[{k:"n",l:"نام حرکت",v:e.n},{k:"en",l:"نام انگلیسی (اختیاری)",v:e.en},{k:"ic",l:"آیکون (یک ایموجی)",v:e.ic}];
+if(p.type==="std")f.push({k:"sets",l:"تعداد ست",v:e.sets,t:"num"},{k:"reps",l:"تکرار هدف (مثلاً 8-12)",v:e.reps},{k:"rest",l:"استراحت بین ست‌ها (ثانیه)",v:e.rest,t:"num"});
+M(n?"حرکت جدید":"ویرایش حرکت",f,function(r){if(!r.n.trim())return;e.n=r.n.trim();e.en=r.en;e.ic=r.ic||"🏋️";if(p.type==="std"){e.sets=Math.max(1,+r.sets||3);e.reps=r.reps;e.rest=+r.rest||90}if(n)s.ex.push(e);sv()},n?{}:{del:["حذف حرکت",function(){s.ex.splice(i,1);sv()}]})}
+function PM(i){var n=i<0,p=n?{id:U(),name:"",type:"std",rounds:3,restEx:60,restRound:240,sessions:[{id:U(),name:"جلسه ۱",ex:[]}]}:st.progs[i],f=[{k:"name",l:"نام دوره",v:p.name}];
+if(n)f.push({k:"type",l:"نوع دوره",t:"sel",v:"std",o:[["std","معمولی (ست‌بندی هر حرکت)"],["cir","دورانی (تا ناتوانی، چند دور)"]]});
+else if(p.type==="cir")f.push({k:"rounds",l:"تعداد دور",v:p.rounds,t:"num"},{k:"restEx",l:"استراحت بین حرکت‌ها (ثانیه)",v:p.restEx,t:"num"},{k:"restRound",l:"استراحت بعد از هر دور (ثانیه)",v:p.restRound,t:"num"});
+M(n?"دوره جدید":"ویرایش دوره",f,function(r){if(!r.name.trim())return;p.name=r.name.trim();if(n){p.type=r.type;st.progs.push(p);st.pid=p.id;st.si=0;st.tab="w"}else if(p.type==="cir"){p.rounds=Math.max(1,+r.rounds||3);p.restEx=+r.restEx||60;p.restRound=+r.restRound||240}sv()},n?{}:{del:["حذف دوره",function(){if(st.progs.length<2)return;st.progs.splice(i,1);st.pid=st.progs[0].id;st.si=0;sv()}]})}
+function D2(s){return String(s).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[٫,]/g,".")}
+function N(x){var n=parseFloat(D2(x==null?"":x));return isNaN(n)?null:n}
+function TD(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function FD(s){try{return new Date(s+"T12:00:00").toLocaleDateString("fa-IR")}catch(e){return s}}
+function r1(x){return Math.round(x*10)/10}
+function defMeals(){return["صبحانه","میان‌وعده ۱","ناهار","میان‌وعده ۲","شام"].map(function(n){return{id:U(),name:n,items:[]}})}
+function CH(b,pr){var W=320,H=120,vs=b.map(function(x){return x.w}).concat([pr.lo,pr.hi]),mn=Math.min.apply(null,vs)-2,mx=Math.max.apply(null,vs)+2,X=function(i){return b.length<2?W/2:10+i*(W-20)/(b.length-1)},Y=function(v){return H-8-(v-mn)/(mx-mn)*(H-16)};
+return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" style="direction:ltr"><rect x="0" y="'+Y(pr.hi)+'" width="'+W+'" height="'+(Y(pr.lo)-Y(pr.hi))+'" fill="var(--ok)" opacity=".2"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="'+b.map(function(x,i){return X(i)+","+Y(x.w)}).join(" ")+'"/>'+b.map(function(x,i){return'<circle cx="'+X(i)+'" cy="'+Y(x.w)+'" r="3.5" fill="var(--ac)"/>'}).join("")+"</svg>"}
+function B(){var pr=st.prof,b=st.body.slice().sort(function(a,c){return a.d<c.d?-1:1}),kv=function(k,v){return'<div class="h"><span>'+k+"</span><b>"+v+"</b></div>"},h='<div class="card"><div class="top"><div style="flex:1"><div class="nm">مشخصات من</div><div class="en" style="direction:rtl;text-align:right">قد '+pr.h+" سانتی‌متر · هدف وزن "+pr.lo+" تا "+pr.hi+' کیلو</div></div><button class="mini" data-a="bp">✏️</button></div></div><button class="btn" data-a="bn">＋ ثبت اندازه‌گیری هفتگی</button>';
+if(!b.length)return h+'<div class="note">هر هفته (همان روز و شرایط، مثلاً صبح ناشتا) وزن و دورها را ثبت کن تا تحلیل بدن ساخته شود.</div>';
+var L=b[b.length-1],F0=b[0],hm=pr.h/100,bmi=L.w/(hm*hm),cat=bmi<18.5?"کمبود وزن":bmi<25?"محدوده نرمال":bmi<30?"اضافه وزن":"چاقی",inch=pr.h/2.54-60,nt=[],dd=(new Date(L.d)-new Date(F0.d))/864e5,since=(new Date(TD())-new Date(L.d))/864e5;
+h+='<div class="card" style="margin-top:10px"><div class="nm">تحلیل بدن</div>'+CH(b,pr)+'<div class="lb">نوار سبز: بازه هدف شما</div>'+kv("وزن فعلی ("+FD(L.d)+")",L.w+" کیلو")+kv("BMI",r1(bmi)+" ("+cat+")")+kv("بازه نرمال BMI",r1(18.5*hm*hm)+" تا "+r1(24.9*hm*hm)+" کیلو")+kv("وزن ایده‌آل (Devine / Hamwi)",r1(50+2.3*inch)+" / "+r1(48+2.7*inch)+" کیلو")+kv("بازه هدف تو",pr.lo+" تا "+pr.hi+" کیلو")+kv("فاصله تا هدف",L.w>pr.hi?r1(L.w-pr.hi)+" کیلو کاهش":L.w<pr.lo?r1(pr.lo-L.w)+" کیلو افزایش":"داخل بازه هدف ✓");
+if(L.wa){var wh=L.wa/pr.h;h+=kv("دور شکم به قد",Math.round(wh*100)/100+" ("+(wh<.5?"خوب":wh<.6?"بالاتر از حد توصیه‌شده":"بالا")+")")}
+if(F0!==L)[["wa","دور شکم"],["ch","دور سینه"],["sh","دور شانه"],["ar","دور بازو"]].forEach(function(f){if(F0[f[0]]&&L[f[0]])h+=kv("تغییر "+f[1],(L[f[0]]-F0[f[0]]>0?"+":"")+r1(L[f[0]]-F0[f[0]])+" سانتی‌متر")});
+if(b.length>1&&dd>=3){var wk=dd/7,av=(L.w-F0.w)/wk,pc=av/L.w*100;h+=kv("تغییر کل وزن",r1(L.w-F0.w)+" کیلو در "+r1(wk)+" هفته")+kv("میانگین هفتگی",r1(av)+" کیلو ("+r1(pc)+"٪)")+kv("نسبت به ثبت قبلی",r1(L.w-b[b.length-2].w)+" کیلو");
+ if(av<0){nt.push(pc<-1.25?"سرعت کاهش وزن بیشتر از حد معمول است؛ برای حفظ عضله بهتر است کالری را کمی بالاتر ببری.":pc<=-0.4?"سرعت کاهش وزن در بازه مناسب است (حدود ۰٫۵ تا ۱٪ وزن بدن در هفته).":"کاهش وزن آهسته است؛ اگر هدفت کاهش سریع‌تر است، کسری کالری یا هوازی را کمی بیشتر کن.");if(L.w>pr.hi&&av<-0.05)nt.push("با همین روند حدود "+Math.ceil((L.w-pr.hi)/-av)+" هفته تا "+pr.hi+" کیلو فاصله داری.")}
+ else if(L.w>pr.hi)nt.push("وزن ثابت یا رو به افزایش است؛ کالری و فعالیت هوازی را بازبینی کن.")}
+nt.push("BMI برای افراد عضلانی چربی را بیشتر از واقعیت نشان می‌دهد؛ روند وزن و دور شکم و ظاهر بدن معیار بهتری است. این تحلیل عمومی است و جای نظر پزشک یا مربی را نمی‌گیرد.");
+if(since>7)nt.unshift("بیش از یک هفته از آخرین ثبت گذشته؛ وقت اندازه‌گیری جدید است.");
+h+='<div class="note">'+nt.join("<br>")+"</div></div>";
+b.slice().reverse().forEach(function(x){h+='<div class="h" data-a="be" data-id="'+x.id+'"><span>'+FD(x.d)+"</span><span>"+x.w+" کیلو"+(x.wa?" · شکم "+x.wa:"")+"</span></div>"});
+return h}
+function F(){var t=st.tg,k=0,p=0,h="",bar=function(l,v,g,u){return'<div class="lb">'+l+": "+Math.round(v)+" از "+g+u+'</div><div class="prog"><i style="width:'+Math.min(100,g?v/g*100:0)+'%"></i></div>'};
+st.meals.forEach(function(m){m.items.forEach(function(i){k+=N(i.k)||0;p+=N(i.p)||0})});
+h+='<div class="bar"><b>برنامه غذایی</b><button class="mini'+(st.edit?" on":"")+'" data-a="ed">✏️ ویرایش وعده‌ها</button></div><div class="card"><div class="top"><div class="nm" style="flex:1">جمع روزانه نسبت به هدف</div><button class="mini" data-a="ft">هدف</button></div>'+bar("کالری",k,t.k," کیلوکالری")+bar("پروتئین",p,t.p," گرم")+"</div>";
+st.meals.forEach(function(m,mi){var mk=0,mp=0;m.items.forEach(function(i){mk+=N(i.k)||0;mp+=N(i.p)||0});
+h+='<div class="card"><div class="top"><div class="ic">🍽️</div><div style="flex:1"><div class="nm">'+E(m.name)+'</div><div class="en" style="direction:rtl;text-align:right">'+Math.round(mk)+" کیلوکالری · "+Math.round(mp)+" گرم پروتئین</div></div>"+(st.edit?'<span class="ctl"><button class="mini" data-a="mu" data-m="'+mi+'">↑</button><button class="mini" data-a="md" data-m="'+mi+'">↓</button><button class="mini" data-a="mm" data-m="'+mi+'">✏️</button></span>':"")+"</div>";
+m.items.forEach(function(i,ii){h+='<div class="h" data-a="fi" data-m="'+mi+'" data-i="'+ii+'"><span>'+E(i.n)+(i.a?" · "+E(i.a):"")+"</span><span>"+(N(i.k)?N(i.k)+" کیلوکالری":"")+(N(i.p)?" · "+N(i.p)+" گ":"")+"</span></div>"});
+if(!m.items.length)h+='<div class="note">هنوز موردی اضافه نشده.</div>';
+h+='<button class="mini" style="margin-top:8px" data-a="fa" data-m="'+mi+'">＋ مورد غذایی</button></div>'});
+if(st.edit)h+='<button class="btn sec" data-a="mn">＋ وعده / میان‌وعده جدید</button>';
+return h}
+function IM(mi,ii){var m=st.meals[mi],n=ii<0,it=n?{id:U(),n:"",a:"",k:"",p:""}:m.items[ii];M(n?"مورد غذایی جدید":"ویرایش مورد غذایی",[{k:"n",l:"نام (مثلاً تخم‌مرغ)",v:it.n},{k:"a",l:"مقدار (مثلاً ۳ عدد یا ۲۰۰ گرم)",v:it.a},{k:"k",l:"کالری (اختیاری)",v:it.k,t:"num"},{k:"p",l:"پروتئین به گرم (اختیاری)",v:it.p,t:"num"}],function(r){if(!r.n.trim())return;it.n=r.n.trim();it.a=r.a;it.k=r.k;it.p=r.p;if(n)m.items.push(it);sv()},n?{}:{del:["حذف",function(){m.items.splice(ii,1);sv()}]})}
+function MM(mi){var n=mi<0,m=n?{id:U(),name:"",items:[]}:st.meals[mi];M(n?"وعده جدید":"ویرایش وعده",[{k:"n",l:"نام وعده یا میان‌وعده",v:m.name}],function(r){if(!r.n.trim())return;m.name=r.n.trim();if(n)st.meals.push(m);sv()},n?{}:{del:["حذف وعده",function(){st.meals.splice(mi,1);sv()}]})}
+function TM(){M("هدف روزانه",[{k:"k",l:"کالری (کیلوکالری)",v:st.tg.k,t:"num"},{k:"p",l:"پروتئین (گرم)",v:st.tg.p,t:"num"}],function(r){st.tg.k=N(r.k)||st.tg.k;st.tg.p=N(r.p)||st.tg.p;sv()})}
+function PRM(){var p=st.prof;M("مشخصات",[{k:"h",l:"قد (سانتی‌متر)",v:p.h,t:"num"},{k:"lo",l:"وزن هدف: حداقل (کیلو)",v:p.lo,t:"num"},{k:"hi",l:"وزن هدف: حداکثر (کیلو)",v:p.hi,t:"num"}],function(r){p.h=N(r.h)||p.h;p.lo=N(r.lo)||p.lo;p.hi=N(r.hi)||p.hi;if(p.lo>p.hi){var x=p.lo;p.lo=p.hi;p.hi=x}sv()})}
+function BM(id){var e=id?st.body.filter(function(x){return x.id===id})[0]:null,n=!e;e=e||{id:U(),d:TD(),w:"",wa:"",ch:"",sh:"",ar:""};
+M(n?"اندازه‌گیری جدید":"ویرایش اندازه‌گیری",[{k:"d",l:"تاریخ",v:e.d,t:"date"},{k:"w",l:"وزن (کیلو) — الزامی",v:e.w,t:"num"},{k:"wa",l:"دور شکم (سانتی‌متر، کنار ناف)",v:e.wa,t:"num"},{k:"ch",l:"دور سینه",v:e.ch,t:"num"},{k:"sh",l:"دور شانه",v:e.sh,t:"num"},{k:"ar",l:"دور بازو (منقبض)",v:e.ar,t:"num"}],function(r){if(!N(r.w))return;e.d=r.d||TD();e.w=N(r.w);["wa","ch","sh","ar"].forEach(function(f){e[f]=N(r[f])});if(n)st.body.push(e);sv()},n?{}:{del:["حذف",function(){st.body=st.body.filter(function(x){return x.id!==e.id});sv()}]})}
+function REP(i){var p=st.progs[i],nm={},sets=0,vol=0,wv={},ss={},pe={};
+p.sessions.forEach(function(s){s.ex.forEach(function(e){nm[e.id]=e.n})});
+for(var k in st.logs){var q=k.split("|");if(q[0]!==p.id)continue;var l=st.logs[k];if(!(l.d||(l.w&&l.r)))continue;var w=+q[1],v=(+l.w||0)*(+l.r||0);sets++;vol+=v;wv[w]=(wv[w]||0)+v;ss[w+"|"+q[2]]=1;if(l.w&&l.r){var e=pe[q[3]]||(pe[q[3]]={}),c=e[w];if(!c||+l.w>c.w||(+l.w===c.w&&+l.r>c.r))e[w]={w:+l.w,r:+l.r}}}
+var tx=["گزارش "+p.name,"نوع: "+(p.type==="cir"?"دورانی (تا ناتوانی، "+p.rounds+" دور)":"معمولی"),"جلسه‌های انجام‌شده: "+Object.keys(ss).length,"ست/دور ثبت‌شده: "+sets,"حجم کل تمرین: "+Math.round(vol).toLocaleString("en")+" کیلو",""],ws=Object.keys(wv).map(Number).sort(function(a,b){return a-b}),ek=Object.keys(pe);
+if(ws.length){tx.push("حجم هر هفته:");ws.forEach(function(w){tx.push("• هفته "+w+": "+Math.round(wv[w]).toLocaleString("en")+" کیلو")});tx.push("")}
+if(ek.length){tx.push("پیشرفت حرکات (بهترین ست):");ek.forEach(function(id){var e=pe[id],wk=Object.keys(e).map(Number).sort(function(a,b){return a-b}),a=e[wk[0]],z=e[wk[wk.length-1]],t="• "+(nm[id]||"حرکت حذف‌شده")+": "+a.w+"×"+a.r+" (هفته "+wk[0]+")";if(wk.length>1)t+=" ← "+z.w+"×"+z.r+" (هفته "+wk[wk.length-1]+") | "+(z.w-a.w>=0?"+":"")+r1(z.w-a.w)+" کیلو";tx.push(t)})}
+else if(!sets)tx.push("هنوز چیزی برای این دوره ثبت نشده.");
+M("گزارش دوره",[{k:"j",l:"متن گزارش (برای ذخیره، کپی کن)",t:"ta",v:tx.join("\n")}],function(){},{okl:"بستن"})}
+function A2(a,d){switch(a){
+case"pr":REP(+d.i);return 1;case"bp":PRM();return 1;case"bn":BM();return 1;case"be":BM(d.id);return 1;case"ft":TM();return 1;
+case"fi":IM(+d.m,+d.i);return 1;case"fa":IM(+d.m,-1);return 1;case"mm":MM(+d.m);return 1;case"mn":MM(-1);return 1;
+case"mu":case"md":var m=+d.m,j=a==="mu"?m-1:m+1;if(j>=0&&j<st.meals.length){var x=st.meals[m];st.meals[m]=st.meals[j];st.meals[j]=x;sv()}return 1}
+return 0}
+function A(a,d,t){if(A2(a,d,t))return;var p=cp(),s=cs();switch(a){
+case"tab":st.tab=d.v;st.edit=false;sv();break;
+case"ss":st.si=+d.i;st.r=0;sv();break;
+case"rr":st.r=+d.i;sv();break;
+case"ed":st.edit=!st.edit;sv();break;
+case"adds":M("جلسه جدید",[{k:"n",l:"نام جلسه",v:"جلسه "+(p.sessions.length+1)}],function(r){p.sessions.push({id:U(),name:r.n||"جلسه",ex:[]});st.si=p.sessions.length-1;sv()});break;
+case"rns":M("تغییر نام جلسه",[{k:"n",l:"نام جلسه",v:s.name}],function(r){if(r.n.trim())s.name=r.n.trim();sv()});break;
+case"dels":M("حذف جلسه؟",[],function(){if(p.sessions.length<2)return;p.sessions.splice(st.si,1);st.si=0;sv()},{msg:"«"+E(s.name)+"» و حرکاتش حذف می‌شود.",okl:"حذف"});break;
+case"up":case"dn":var i=+d.i,j=a==="up"?i-1:i+1;if(j>=0&&j<s.ex.length){var x=s.ex[i];s.ex[i]=s.ex[j];s.ex[j]=x;sv()}break;
+case"ex":EM(+d.i);break;
+case"as":s.ex[+d.i].sets++;sv();break;
+case"rs":s.ex[+d.i].sets=Math.max(1,s.ex[+d.i].sets-1);sv();break;
+case"chk":var e=s.ex[+d.i],k=LK(e,d.u),o=st.logs[k]||(st.logs[k]={});o.d=!o.d;t.classList.toggle("on",o.d);save();upd();
+if(o.d){var last=+d.i===s.ex.length-1;if(p.type==="cir")T(last?p.restRound:p.restEx,last?"استراحت پایان دور":"استراحت تا حرکت بعد");else T(e.rest,"استراحت بین ست‌ها")}break;
+case"fin":var vol=0,n=0,pre=p.id+"|"+st.week+"|"+s.id+"|";for(var q in st.logs)if(q.indexOf(pre)===0){var l=st.logs[q];if(l.w&&l.r)vol+=(+l.w||0)*(+l.r||0);if(l.d)n++}
+st.hist.push({d:new Date().toLocaleDateString("fa-IR"),p:p.name,s:s.name,w:st.week,vol:Math.round(vol),n:n});st.tab="h";sv();break;
+case"pa":st.pid=st.progs[+d.i].id;st.si=0;st.r=0;st.tab="w";sv();break;
+case"pe":PM(+d.i);break;
+case"pn":PM(-1);break;
+case"bk":M("پشتیبان‌گیری / بازیابی",[{k:"j",l:"این متن را جای امن کپی کن. برای بازیابی، متن پشتیبان را اینجا بچسبان.",t:"ta",v:JSON.stringify(st)}],function(r){try{var o=JSON.parse(r.j);if(o&&o.progs){st=o;sv()}}catch(e){}},{okl:"بازیابی از این متن"});break}}
+function clk(e){var t=e.target.closest("[data-a]");if(t)A(t.dataset.a,t.dataset,t)}
+$("view").onclick=clk;$("nav").onclick=clk;
+$("view").oninput=function(e){var t=e.target;if(t.dataset.k){var o=st.logs[t.dataset.k]||(st.logs[t.dataset.k]={});o[t.dataset.f]=D2(t.value);save()}};
+$("view").onchange=function(e){if(e.target.id==="wk"){st.week=+e.target.value;sv()}};
+var tEnd=0,ti=null;
+function fmt(s){var m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function T(sec,l){tEnd=Date.now()+sec*1000;$("tl").textContent=l;$("timer").classList.add("on");clearInterval(ti);tick();ti=setInterval(tick,250)}
+function tick(){var left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$("tm").textContent=fmt(left);if(left<=0){clearInterval(ti);beep();$("tl").textContent="وقت تمرین!";setTimeout(function(){$("timer").classList.remove("on")},2500)}}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.2;o.start();o.stop(a.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+$("m15").onclick=function(){tEnd+=15000;tick()};
+$("sk").onclick=function(){clearInterval(ti);$("timer").classList.remove("on")};
+st.body=st.body||[];st.prof=st.prof||{h:194,lo:95,hi:100};st.tg=st.tg||{k:2700,p:190};st.meals=st.meals||defMeals();
+render();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("./sw.js").catch(function(){});
+</script>
+</body>
+</html>
