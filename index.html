@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="تمرین">
+<title>تمرین رضا</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#FAF7F2">
+<style>
+:root{
+  --bg:#FAF7F2;--bg-2:#F3EEE6;--card:#FFFFFF;
+  --tx:#2B2B2B;--tx-2:#6B6B6B;--tx-3:#A0A0A0;
+  --bd:#EDE7DD;--bd-2:#E0D8CC;
+  --ac:#8B7355;--ac-soft:#C4A882;--ac-bg:#F5EFE6;
+  --ok:#7A9B6E;--ok-bg:#EDF0EA;
+  --warn:#C4956A;--red:#C08070;--gold:#B8964E;
+  --shadow:0 1px 3px rgba(139,115,85,.06);
+  --shadow-lg:0 8px 24px rgba(139,115,85,.10);
+  --r:16px;--rs:12px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1815;--bg-2:#221F1B;--card:#262320;
+    --tx:#EDE8E0;--tx-2:#A09A8E;--tx-3:#6B665E;
+    --bd:#332F2A;--bd-2:#3D3933;
+    --ac:#C4A882;--ac-soft:#8B7355;--ac-bg:#2E2A25;
+    --ok:#8FAA82;--ok-bg:#2A2D28;--warn:#D4A878;--red:#D49080;--gold:#D4B46A;
+    --shadow:0 1px 3px rgba(0,0,0,.2);--shadow-lg:0 8px 24px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1815;--bg-2:#221F1B;--card:#262320;
+  --tx:#EDE8E0;--tx-2:#A09A8E;--tx-3:#6B665E;
+  --bd:#332F2A;--bd-2:#3D3933;
+  --ac:#C4A882;--ac-soft:#8B7355;--ac-bg:#2E2A25;
+  --ok:#8FAA82;--ok-bg:#2A2D28;--warn:#D4A878;--red:#D49080;--gold:#D4B46A;
+  --shadow:0 1px 3px rgba(0,0,0,.2);--shadow-lg:0 8px 24px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Vazirmatn",Tahoma,Arial,sans-serif;font-size:14px;line-height:1.5}
+body{max-width:560px;margin:0 auto;padding:0 0 80px;min-height:100vh}
+select,button,input,textarea{font:inherit;color:inherit}
+select,input,textarea{background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 12px;width:100%}
+textarea{line-height:1.6}
+.topbar{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.topbar-title{font-size:18px;font-weight:600;letter-spacing:-.3px}
+.topbar-sub{font-size:10px;color:var(--tx-3);margin-top:1px;display:flex;align-items:center;gap:4px}
+.sync-dot{width:6px;height:6px;border-radius:50%;background:var(--tx-3);display:inline-block}
+.sync-dot.ok{background:var(--ok)}.sync-dot.err{background:var(--red)}.sync-dot.work{background:var(--warn)}
+.icon-btn{width:36px;height:36px;border-radius:var(--rs);border:1px solid var(--bd);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx-2)}
+.icon-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.topbar-actions{display:flex;gap:6px}
+.content{padding:0 16px}
+.note{font-size:12px;color:var(--tx-2);margin:8px 2px 12px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:8px;box-shadow:var(--shadow);transition:border-color .2s}
+.card.done{border-color:var(--ok);background:var(--ok-bg)}
+.card.act{border-color:var(--ac);border-width:2px}
+.top{display:flex;gap:10px;align-items:center}
+.ic{font-size:20px;width:40px;height:40px;border-radius:var(--rs);background:var(--ac-bg);display:flex;align-items:center;justify-content:center;flex:none}
+.nm{font-weight:600;font-size:14px;letter-spacing:-.2px}
+.en{font-size:11px;color:var(--tx-3);direction:ltr;text-align:right}
+.tag{font-size:10px;color:var(--warn);border:1px solid var(--warn);border-radius:8px;padding:2px 8px;white-space:nowrap;font-weight:500}
+.tag.gold{color:var(--gold);border-color:var(--gold)}
+.ctl{display:flex;gap:4px}
+.row{display:flex;gap:6px;align-items:center;margin-top:8px}
+.row input{text-align:center;font-size:15px;padding:9px;min-width:0;border-radius:10px}
+.sl{width:40px;flex:none}.lb{font-size:10px;color:var(--tx-3);display:block;margin:6px 0 2px;letter-spacing:.2px}
+.hint{font-size:10px;color:var(--tx-3);margin:3px 2px 0}
+.chk{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);font-size:18px;cursor:pointer;color:var(--tx-3);display:flex;align-items:center;justify-content:center}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.rpe{width:44px;flex:none;text-align:center;font-size:12px;padding:9px 4px;border-radius:10px}
+.btn{width:100%;padding:13px;border-radius:var(--rs);border:0;background:var(--ac);color:#fff;font-weight:600;font-size:14px;margin-top:8px;cursor:pointer;letter-spacing:.2px}
+.btn.sec{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn.dng{background:var(--red);color:#fff}
+.mini{padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:12px;font-weight:500}
+.mini.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.tab{flex:1;min-width:50px;padding:9px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);text-align:center;font-size:12px;cursor:pointer;font-weight:500}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px}
+.bar select{width:auto}
+.prog{height:4px;background:var(--bg-2);border-radius:4px;overflow:hidden;margin:4px 0 10px}
+.prog i{display:block;height:100%;background:var(--ok);width:0;border-radius:4px;transition:width .3s}
+.h{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.h:last-child{border-bottom:0}
+.bottombar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border-top:1px solid var(--bd);display:flex;justify-content:space-around;align-items:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:10}
+.bb-tab{flex:1;max-width:56px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;border-radius:10px;cursor:pointer;color:var(--tx-3);transition:all .2s}
+.bb-tab.on{color:var(--ac);background:var(--ac-bg)}
+.bb-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.bb-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bb-label{font-size:8px;font-weight:500;letter-spacing:.1px}
+#timer{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:536px;background:var(--tx);color:var(--bg);border-radius:var(--rs);padding:10px 14px;display:none;align-items:center;gap:10px;box-shadow:var(--shadow-lg);z-index:9}
+#timer.on{display:flex}
+#tm{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;min-width:56px}
+#tl{flex:1;font-size:10px;opacity:.7}
+#timer .mini{background:rgba(255,255,255,.15);border:0;color:#fff;padding:5px 10px;font-size:10px}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#md.on{display:flex}
+.mb{background:var(--card);width:100%;max-width:560px;border-radius:var(--r) var(--r) 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:12px;font-weight:500}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.exlist{max-height:280px;overflow-y:auto;border:1px solid var(--bd);border-radius:10px;margin:8px 0}
+.exitem{padding:10px 12px;border-bottom:1px solid var(--bd);cursor:pointer;display:flex;gap:10px;align-items:center}
+.exitem:last-child{border-bottom:0}
+.exitem:hover,.exitem.act{background:var(--bg-2)}
+.exitem .ic{width:34px;height:34px;font-size:16px}
+.search{margin:8px 0}
+.stat-row{display:flex;gap:6px;margin-bottom:6px}
+.stat{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:var(--rs);padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat-num{font-size:18px;font-weight:600;color:var(--tx);letter-spacing:-.5px}
+.stat-lbl{font-size:9px;color:var(--tx-3);margin-top:2px;letter-spacing:.2px}
+.hero{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;text-align:center;margin-bottom:8px;box-shadow:var(--shadow)}
+.hero-num{font-size:32px;font-weight:700;color:var(--ac);letter-spacing:-1px;line-height:1}
+.hero-lbl{font-size:10px;color:var(--tx-2);margin-top:4px;letter-spacing:.3px}
+.pr-badge{background:var(--gold);color:#fff;font-size:9px;padding:1px 5px;border-radius:5px;font-weight:600;margin-right:4px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:44px;margin-top:6px}
+.bar-c{flex:1;background:var(--ac-soft);border-radius:3px 3px 2px 2px;opacity:.6}
+.bar-c.on{background:var(--ac);opacity:1}
+.bar-lbls{display:flex;gap:3px;margin-top:4px}
+.bar-lbl{flex:1;text-align:center;font-size:8px;color:var(--tx-3)}
+.water-cups{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+.water-cup{width:30px;height:36px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px}
+.water-cup.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.more-sheet{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:var(--card);border-radius:var(--r) var(--r) 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:19;display:none;box-shadow:var(--shadow-lg)}
+.more-sheet.on{display:block}
+.more-item{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid var(--bd);cursor:pointer;font-size:14px;font-weight:500}
+.more-item:last-child{border-bottom:0}
+.more-item svg{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:18;display:none}
+.more-overlay.on{display:block}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="timer"><span id="tm">00:00</span><span id="tl">استراحت</span><button class="mini" id="m15">+۱۵</button><button class="mini" id="sk">رد کن</button></div>
+<div class="more-overlay" id="moreOverlay"></div>
+<div class="more-sheet" id="moreSheet"></div>
+<div id="md"></div>
+<script>
+var EX_LIB = {"سینه": [["پرس سینه هالتر", "Barbell Bench Press", "🏋️", 4, "8-12", 90], ["پرس سینه دمبل", "Dumbbell Bench Press", "🏋️", 4, "8-12", 90], ["پرس بالا سینه هالتر", "Incline Barbell Press", "🏋️", 4, "8-12", 90], ["پرس بالا سینه دمبل", "Incline Dumbbell Press", "🏋️", 4, "8-12", 90], ["پرس زیر سینه (دیپ)", "Decline Press / Dip", "🏋️", 3, "8-12", 90], ["قفسه سینه دستگاه", "Chest Press Machine", "🏋️", 4, "8-12", 60], ["پرس بالا سینه دستگاه", "Incline Chest Press Machine", "🏋️", 3, "10-12", 60], ["نشر سینه دمبل روی میز", "Dumbbell Fly", "🦋", 3, "10-15", 60], ["نشر سینه سیم‌کش", "Cable Fly", "🦋", 3, "10-15", 60], ["کراس اوور از بالا", "High Cable Crossover", "🦋", 3, "10-15", 60], ["کراس اوور از پایین", "Low Cable Crossover", "🦋", 3, "10-15", 60], ["پرس سینه اسمیت", "Smith Machine Press", "🏋️", 4, "8-12", 90], ["شنا سوئدی", "Push-Up", "🏋️", 3, "10-20", 60], ["شنا روی توپ", "Push-Up on Ball", "🏋️", 3, "8-15", 60], ["پرس سینه هالتر دست جمع", "Close-Grip Bench Press", "🏋️", 4, "8-12", 90]], "پشت": [["زیر بغل هالتر خم", "Bent-Over Barbell Row", "🚣", 4, "8-12", 90], ["زیر بغل دمبل تک خم", "One-Arm Dumbbell Row", "🚣", 4, "8-12", 90], ["زیر بغل سیم‌کش از جلو", "Lat Pulldown", "🚣", 4, "8-12", 90], ["زیر بغل سیم‌کش دست جمع", "Close-Grip Pulldown", "🚣", 4, "10-12", 90], ["زیر بغل قایقی دستگاه", "Seated Cable Row", "🚣", 4, "8-12", 90], ["زیر بغل قایقی هالتر", "T-Bar Row", "🚣", 4, "8-12", 90], ["زیر بغل قایقی دمبل", "Dumbbell Row Two-Arm", "🚣", 4, "8-12", 90], ["ددلیفت", "Deadlift", "🚣", 4, "5-8", 180], ["ددلیفت رومانیایی", "Romanian Deadlift", "🚣", 4, "8-12", 120], ["ددلیفت سومو", "Sumo Deadlift", "🚣", 4, "5-8", 180], ["بارفیکس", "Pull-Up", "🚣", 4, "6-12", 120], ["بارفیکس دست جمع", "Close-Grip Pull-Up", "🚣", 4, "6-10", 120], ["شراگ هالتر", "Barbell Shrug", "🚣", 4, "10-15", 60], ["شراگ دمبل", "Dumbbell Shrug", "🚣", 4, "10-15", 60], ["هایپراکستنشن", "Hyperextension", "🚣", 3, "12-15", 60], ["پولاور دمبل", "Dumbbell Pullover", "🚣", 3, "10-12", 90], ["زیر بغل سیم‌کش دست معکوس", "Reverse-Grip Row", "🚣", 4, "8-12", 90], ["فیس پول", "Face Pull", "🚣", 3, "12-20", 60]], "پا و سرینی": [["اسکوات هالتر", "Barbell Back Squat", "🦵", 4, "6-10", 120], ["اسکوات جلو", "Front Squat", "🦵", 4, "6-10", 120], ["اسکوات اسمیت", "Smith Machine Squat", "🦵", 4, "8-12", 120], ["اسکوات دمبل", "Dumbbell Squat", "🦵", 4, "8-12", 90], ["پرس پا دستگاه", "Leg Press", "🦵", 4, "10-15", 120], ["هک اسکوات", "Hack Squat", "🦵", 4, "8-12", 120], ["النج هالتر درجا", "Barbell Lunge", "🦵", 3, "8-12", 90], ["النج دمبل درجا", "Dumbbell Lunge", "🦵", 3, "8-12", 90], ["النج بلغاری دمبل", "Bulgarian Split Squat", "🦵", 3, "8-12", 90], ["اسکوات گابلت", "Goblet Squat", "🦵", 4, "10-15", 90], ["پل سرینی هالتر", "Barbell Hip Thrust", "🦵", 4, "8-15", 90], ["پل سرینی تک پا", "Single-Leg Hip Thrust", "🦵", 3, "10-15", 60], ["ددلیفت رومانیایی دمبل", "Dumbbell RDL", "🦵", 4, "8-12", 90], ["جلو پا دستگاه", "Leg Extension", "🦵", 4, "10-15", 60], ["پشت پا خوابیده دستگاه", "Lying Leg Curl", "🦵", 4, "10-15", 60], ["پشت پا نشسته دستگاه", "Seated Leg Curl", "🦵", 4, "10-15", 60], ["پشت پا هالتر", "Stiff-Leg Deadlift", "🦵", 4, "8-12", 90], ["گود مورنینگ", "Good Morning", "🦵", 3, "8-12", 90]], "سرشانه": [["پرس سرشانه هالتر", "Overhead Barbell Press", "💪", 4, "6-10", 120], ["پرس سرشانه دمبل", "Dumbbell Shoulder Press", "💪", 4, "8-12", 90], ["پرس سرشانه دستگاه", "Shoulder Press Machine", "💪", 4, "8-12", 90], ["پرس آرنولد", "Arnold Press", "💪", 4, "8-12", 90], ["نشر جانب دمبل", "Dumbbell Lateral Raise", "💪", 4, "12-15", 60], ["نشر جانب سیم‌کش", "Cable Lateral Raise", "💪", 3, "12-15", 60], ["نشر جلو دمبل", "Dumbbell Front Raise", "💪", 3, "12-15", 60], ["نشر جلو هالتر", "Barbell Front Raise", "💪", 3, "10-12", 60], ["نشر خم دمبل", "Bent-Over Dumbbell Raise", "💪", 4, "12-15", 60], ["نشر خم سیم‌کش", "Cable Reverse Fly", "💪", 3, "12-15", 60], ["پرس سرشانه اسمیت", "Smith Shoulder Press", "💪", 4, "8-12", 90], ["نشر جانب نشسته", "Seated Lateral Raise", "💪", 4, "12-15", 60]], "جلو بازو": [["جلو بازو هالتر", "Barbell Curl", "💪", 4, "8-12", 90], ["جلو بازو دمبل تناوبی", "Alternating Dumbbell Curl", "💪", 4, "8-12", 90], ["جلو بازو دمبل چکشی", "Hammer Curl", "💪", 4, "8-12", 90], ["جلو بازو هالتر الری", "Preacher Curl", "💪", 4, "8-12", 90], ["جلو بازو سیم‌کش", "Cable Curl", "💪", 4, "10-15", 60], ["جلو بازو سیم‌کش تک دست", "Single-Arm Cable Curl", "💪", 3, "10-12", 60], ["جلو بازو دمبل روی میز شیب‌دار", "Incline Dumbbell Curl", "💪", 4, "8-12", 90], ["جلو بازو غلطکی", "EZ-Bar Curl", "💪", 4, "8-12", 90], ["جلو بازو تمرکزی", "Concentration Curl", "💪", 3, "10-12", 60], ["جلو بازو دستگاه", "Machine Bicep Curl", "💪", 4, "10-12", 60], ["اسپایدر کرل", "Spider Curl", "💪", 3, "10-12", 60]], "پشت بازو": [["پشت بازو سیم‌کش", "Triceps Pushdown", "💪", 4, "10-15", 60], ["پشت بازو سیم‌کش طناب", "Rope Pushdown", "💪", 4, "10-15", 60], ["پشت بازو هالتر خوابیده", "Lying Triceps Extension", "💪", 4, "8-12", 90], ["پشت بازو دمبل پشت سر", "Overhead Dumbbell Extension", "💪", 4, "8-12", 90], ["پشت بازو هالتر پشت سر", "Overhead Barbell Extension", "💪", 4, "8-12", 90], ["پشت بازو سیم‌کش از بالا", "Overhead Cable Extension", "💪", 4, "10-15", 60], ["پشت بازو دیپ", "Bench Dip", "💪", 3, "10-15", 60], ["شنا الماسی", "Diamond Push-Up", "💪", 3, "8-15", 60], ["پشت بازو تک دست سیم‌کش", "Single-Arm Pushdown", "💪", 3, "10-12", 60], ["کیک بک دمبل", "Triceps Kickback", "💪", 3, "10-12", 60], ["پشت بازو دستگاه", "Machine Triceps Extension", "💪", 4, "10-12", 60]], "ساعد": [["مچ هالتر رو به بالا", "Wrist Curl", "✊", 4, "15-20", 60], ["مچ هالتر رو به پایین", "Reverse Wrist Curl", "✊", 4, "15-20", 60], ["ساعد دمبل چکشی", "Hammer Curl Forearm", "✊", 4, "10-15", 60], ["فارمن واک", "Farmer's Walk", "✊", 3, "30s", 90]], "ساق": [["ساق ایستاده دستگاه", "Standing Calf Raise", "🦵", 4, "15-20", 60], ["ساق نشسته دستگاه", "Seated Calf Raise", "🦵", 4, "15-20", 60], ["ساق هالتر ایستاده", "Standing Barbell Calf Raise", "🦵", 4, "15-20", 60], ["ساق پرس پا", "Leg Press Calf Raise", "🦵", 4, "15-20", 60], ["ساق یک پا دمبل", "Single-Leg Calf Raise", "🦵", 4, "12-15", 60]], "شکم": [["کرانچ خوابیده", "Lying Crunch", "🔥", 3, "15-25", 45], ["کرانچ دستگاه", "Machine Crunch", "🔥", 3, "12-20", 45], ["کرانچ کابل", "Cable Crunch", "🔥", 3, "12-20", 45], ["زیر شکم خوابیده پا صاف", "Lying Leg Raise", "🔥", 3, "12-20", 45], ["زیر شکم آویزان", "Hanging Leg Raise", "🔥", 3, "10-15", 60], ["زیر شکم روی نیمکت", "Bench Leg Raise", "🔥", 3, "12-20", 45], ["پهلو کرانچ", "Side Crunch", "🔥", 3, "15-20", 45], ["پلانک", "Plank", "🔥", 3, "30-60s", 60], ["پلانک پهلو", "Side Plank", "🔥", 3, "30-45s", 60], ["چرخش روسی", "Russian Twist", "🔥", 3, "20-30", 45], ["بایسیکل کرانچ", "Bicycle Crunch", "🔥", 3, "20-30", 45], ["وی-آپ", "V-Up", "🔥", 3, "10-15", 45], ["دراگون فلگ", "Dragon Flag", "🔥", 3, "5-10", 60], ["لغزنده شکم", "Ab Rollout", "🔥", 3, "8-12", 60], ["تاک کرانچ", "Tuck Crunch", "🔥", 3, "12-20", 45], ["کرانچ معکوس", "Reverse Crunch", "🔥", 3, "12-20", 45], ["پاهای بالا برنده روی میز", "Bench Leg Tuck", "🔥", 3, "12-20", 45], ["تو-تاچ", "Toe Touch", "🔥", 3, "15-20", 45]], "کششی": [["کشش سینه درب", "Doorway Chest Stretch", "🧘", 1, "30s", 0], ["کشش پشت روی توپ", "Ball Back Stretch", "🧘", 1, "30s", 0], ["کشش پشت پا", "Hamstring Stretch", "🧘", 1, "30s", 0], ["کشش جلو پا", "Quad Stretch", "🧘", 1, "30s", 0], ["کشش سرینی", "Glute Stretch", "🧘", 1, "30s", 0], ["کشش شانه", "Shoulder Stretch", "🧘", 1, "30s", 0], ["کشش جلو بازو", "Biceps Stretch", "🧘", 1, "30s", 0], ["کشش پشت بازو", "Triceps Stretch", "🧘", 1, "30s", 0], ["کشش ساق", "Calf Stretch", "🧘", 1, "30s", 0], ["کشش کمر گربه‌ای", "Cat-Cow Stretch", "🧘", 1, "30s", 0], ["کشش کودک", "Child's Pose", "🧘", 1, "30s", 0], ["کشش کبوتری", "Pigeon Pose", "🧘", 1, "30s", 0]], "هوازی": [["دویدن روی تردمیل", "Treadmill Running", "🏃", 1, "15-30min", 0], ["دویدن فضای باز", "Outdoor Running", "🏃", 1, "15-45min", 0], ["دوچرخه ثابت", "Stationary Bike", "🚴", 1, "15-30min", 0], ["الیپتیکال", "Elliptical", "🚴", 1, "15-30min", 0], ["پارو دستگاه", "Rowing Machine", "🚣", 1, "10-20min", 0], ["طناب زدن", "Jump Rope", "🤸", 1, "5-15min", 0], ["پله‌نوردی", "Stair Climber", "🦵", 1, "10-20min", 0], ["شنا", "Swimming", "🏊", 1, "15-30min", 0], ["پیاده‌روی تند", "Brisk Walking", "🚶", 1, "20-45min", 0], ["اسکوات با وزن بدن", "Bodyweight Squat", "🦵", 1, "15-30min", 0], ["برپی", "Burpee", "🔥", 1, "10-20min", 0], ["کوهنوردی", "Mountain Climber", "🔥", 1, "10-20min", 0]]};
+var EX_IC = {"سینه":"🏋️","پشت":"🚣","پا و سرینی":"🦵","سرشانه":"💪","جلو بازو":"💪","پشت بازو":"💪","ساعد":"✊","ساق":"🦵","شکم":"🔥","کششی":"🧘","هوازی":"🏃"};
+var EX_GROUPS = Object.keys(EX_LIB);
+var FOOD_LIB = [["تخم‌مرغ آب‌پز", "۱ عدد", 78, 6], ["تخم‌مرغ نیمرو", "۱ عدد با روغن", 110, 6], ["املت تخم‌مرغ", "۲ عدد", 220, 14], ["پنیر فتا", "۱۰۰ گرم", 264, 14], ["ماست چکیده", "۱۰۰ گرم", 130, 9], ["ماست یونانی", "۱۰۰ گرم", 97, 9], ["شیر کم‌چرب", "یک لیوان", 100, 8], ["شیر کامل", "یک لیوان", 150, 8], ["روغن زیتون", "۱ قاشق", 119, 0], ["کره بادام زمینی", "۱ قاشق", 94, 4], ["گردو", "۳۰ گرم", 196, 4.5], ["بادام", "۳۰ گرم", 174, 6], ["پسته", "۳۰ گرم", 170, 6], ["انجیر خشک", "۳ عدد", 105, 1.5], ["خرما", "۱ عدد", 66, 0.2], ["عسل", "۱ قاشق", 64, 0.1], ["نان لواش", "۱ عدد", 165, 5], ["نان بربری", "۱ تکه", 250, 8], ["نان سنگک", "۱ تکه", 220, 7], ["نان تست", "۱ تکه", 80, 3], ["برنج پخته", "۱ پیاله", 205, 4], ["ماست و خیار", "یک کاسه", 150, 8], ["خورش لوبیا چیتی", "یک کاسه", 320, 14], ["خورش قورمه‌سبزی", "یک کاسه", 340, 16], ["خورش فسنجان", "یک کاسه", 480, 14], ["خورش بامیه", "یک کاسه", 280, 12], ["چلوکباب کوبیده", "یک سیخ", 350, 22], ["چلوکباب برگ", "یک سیخ", 280, 30], ["جوجه‌کباب", "یک سیخ", 220, 28], ["شیشلیک", "یک سیخ", 320, 26], ["کباب سلطانی", "یک سیخ", 360, 24], ["زرشک پلو با مرغ", "یک ظرف", 480, 24], ["باقالی پلو با ماهی", "یک ظرف", 520, 22], ["عدس پلو", "یک ظرف", 420, 14], ["استامبولی پلو", "یک ظرف", 380, 12], ["ماکارونی", "یک ظرف", 380, 14], ["سپس", "یک کاسه", 180, 6], ["آبگوشت", "یک کاسه", 420, 22], ["دیزی", "یک کاسه", 480, 24], ["حلیم", "یک کاسه", 320, 8], ["کشک بادمجان", "یک کاسه", 280, 8], ["میرزا قاسمی", "یک کاسه", 240, 8], ["اشکنه", "یک کاسه", 220, 9], ["ساندویچ سوسیس", "یک عدد", 320, 12], ["ساندویچ کالباس", "یک عدد", 280, 11], ["پیتزا پپرونی", "یک تکه", 285, 12], ["پیتزا قارچ و پنیر", "یک تکه", 260, 11], ["برگر گوشت", "یک عدد", 540, 24], ["سیب‌زمینی سرخ‌کرده", "متوسط", 365, 4], ["کاهو و خیار", "یک کاسه", 50, 2], ["سالاد شیرازی", "یک کاسه", 80, 2], ["سالاد الویه", "یک کاسه", 320, 8], ["سالاد زیتون", "یک کاسه", 280, 6], ["دوغ محلی", "یک لیوان", 90, 5], ["نوشابه گازدار", "یک قوطی", 140, 0], ["شربت", "یک لیوان", 130, 0], ["چای شیرین", "یک لیوان", 60, 1], ["قهوه تلخ", "یک فنجان", 5, 0], ["شکلات تخته‌ای", "۱۰۰ گرم", 535, 7], ["بیسکویت", "۱۰۰ گرم", 460, 6], ["کیک", "یک تکه", 280, 4], ["بستنی وانیلی", "یک سینی کوچک", 137, 2.4], ["هندوانه", "۱ تکه", 46, 0.9], ["موز", "۱ عدد", 89, 1.1], ["سیب", "۱ عدد", 95, 0.5], ["پرتقال", "۱ عدد", 62, 1.2], ["انگور", "۱۰۰ گرم", 67, 0.6], ["کیوی", "۱ عدد", 42, 0.8]];
+var ICONS = {
+  home:'<path d="M3 12L12 3l9 9M5 10v10h14V10"/>',
+  workout:'<path d="M6 4v16M18 4v16M2 8h4M2 14h4M18 8h4M18 14h4M6 12h12"/>',
+  programs:'<path d="M3 5h18M3 12h18M3 19h18"/>',
+  body:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  food:'<path d="M12 3v18M3 12h18"/>',
+  history:'<path d="M12 8v4l3 3M12 21a9 9 0 100-18 9 9 0 000 18z"/>',
+  report:'<path d="M3 3v18h18M7 14l3-3 4 4 5-5"/>',
+  play:'<path d="M5 3l14 9-14 9V3z"/>',
+  stop:'<path d="M6 4h12v16H6z"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.3l2-1.5-2-3.5-2.4 1a7 7 0 00-2.5-1.4L13.5 2h-3l-.5 2.8a7 7 0 00-2.5 1.4l-2.4-1-2 3.5 2 1.5A7 7 0 005 12c0 .4 0 .9.1 1.3l-2 1.5 2 3.5 2.4-1a7 7 0 002.5 1.4l.5 2.8h3l.5-2.8a7 7 0 002.5-1.4l2.4 1 2-3.5-2-1.5c.1-.4.1-.9.1-1.3z"/>',
+  more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  edit:'<path d="M11 4H4v16h16v-7M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+  sync:'<path d="M21 12a9 9 0 01-9 9 9 9 0 01-6.7-3M3 12a9 9 0 019-9 9 9 0 016.7 3M21 3v6h-6M3 21v-6h6"/>',
+  download:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/>',
+  upload:'<path d="M12 21V9m0 0l-4 4m4-4l4 4M4 3h16"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon:'<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
+  auto:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+};
+function svg(name,w,h){return '<svg viewBox="0 0 24 24" style="width:'+(w||20)+'px;height:'+(h||20)+'px">'+ICONS[name]+'</svg>'}
+var CS=[["جلسه ۱",[["پرس سینه هالتر","Barbell Bench Press","🏋️"],["النج هالتر درجا (تناوبی)","Alternating Barbell Lunge","🦵"],["نشر از جانب دمبل","Dumbbell Lateral Raise","💪"],["جلو بازو دمبل تناوبی","Alternating Dumbbell Curl","💪"],["پشت پا خوابیده","Lying Leg Curl","🦵"],["زیر بغل قایقی دست معکوس","Reverse-Grip Row","🚣"],["پشت بازو هالتر خوابیده","Lying Barbell Triceps Extension","💪"]]],["جلسه ۲",[["اسکوات اسمیت","Smith Machine Squat","🦵"],["سرشانه پرس دمبل","Dumbbell Shoulder Press","💪"],["شکم کرانچ خوابیده","Lying Crunch","🔥"],["زیر بغل هالتر خم","Bent-Over Barbell Row","🚣"],["پشت پا هالتر","Barbell Hamstring (Stiff-Leg Deadlift)","🦵"],["جلو بازو هالتر الری","Preacher / Larry Scott Curl","💪"],["شنا سوئدی","Push-Up","🏋️"]]],["جلسه ۳",[["زیر بغل سیم‌کش دست باز از جلو","Wide-Grip Lat Pulldown","🚣"],["جلو پا","Leg Extension","🦵"],["کراس اوور از پایین","Low Cable Crossover","🏋️"],["زیر شکم خوابیده پا صاف","Lying Straight-Leg Raise","🔥"],["جلو بازو هالتر","Barbell Curl","💪"],["شنا الماسی","Diamond Push-Up","🏋️"],["پهلو کرانچ","Side Crunch","🔥"]]]];
+var SS=[["جلسه ۱ - سینه و سرشانه",[["پرس سینه دستگاه","Chest Press Machine","🏋️",4],["پرس بالا سینه دستگاه","Incline Chest Press","🏋️",3],["نشر جانب دمبل","Lateral Raise","💪",3],["پرس سرشانه دستگاه","Shoulder Press Machine","💪",3]]],["جلسه ۲ - پا و پشت",[["پرس پا دستگاه","Leg Press","🦵",4],["زیربغل سیم‌کش","Lat Pulldown","🚣",4],["زیربغل قایقی دستگاه","Seated Row","🚣",3],["جلو بازو دستگاه","Bicep Curl","💪",3]]]];
+function X(a,id){return{id:id,n:a[0],en:a[1],ic:a[2],sets:a[3]||3,reps:"8-12",rest:90}}
+function seed(){return{ver:5,progs:[{id:"p1",name:"دوره ۱ (معمولی)",type:"std",sessions:SS.map(function(s,i){return{id:"n"+i,name:s[0],ex:s[1].map(function(a,j){return X(a,"n"+i+"e"+j)})}})},{id:"p2",name:"دوره ۲ (دورانی تا ناتوانی)",type:"cir",rounds:3,restEx:60,restRound:240,sessions:CS.map(function(s,i){return{id:"c"+i,name:s[0],ex:s[1].map(function(a,j){return X(a,"c"+i+"e"+j)})}})}],pid:"p2",si:0,week:1,r:0,logs:{},hist:[],prs:{},body:[],prof:{h:194,lo:95,hi:100,age:30,gender:"male"},tg:{k:2700,p:190},meals:defMeals(),water:0,supp:[],tab:"d",edit:false,workoutActive:false,themeMode:"auto",sync:{url:"",token:"",last:0,auto:true}}}
+var st;try{st=JSON.parse(localStorage.getItem("gym5"))}catch(e){}
+if(!st||!st.progs){st=seed();try{var o4=JSON.parse(localStorage.getItem("gym4"));if(o4&&o4.progs){st=o4;st.ver=5;if(!st.themeMode)st.themeMode="auto"}}catch(e){}try{var o3=JSON.parse(localStorage.getItem("gym3"));if(o3&&o3.progs&&!st.logs._m3){st=o3;st.ver=5;if(!st.prs)st.prs={};if(!st.body)st.body=[];if(!st.prof)st.prof={h:194,lo:95,hi:100,age:30,gender:"male"};if(!st.tg)st.tg={k:2700,p:190};if(!st.meals)st.meals=defMeals();if(!st.sync)st.sync={url:"",token:"",last:0,auto:true};st.themeMode="auto";st.logs._m3=true}}catch(e){}}
+function $(i){return document.getElementById(i)}
+function U(){return Math.random().toString(36).slice(2,8)}
+function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function D2(s){return String(s).replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/[٫,]/g,".")}
+function N(x){var n=parseFloat(D2(x==null?"":x));return isNaN(n)?null:n}
+function faYM(s){var p=D2(String(s==null?"":s)).split("/");return p.length>=2?(+p[0])+"-"+(+p[1]):""}
+function TD(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function FD(s){try{return new Date(s+"T12:00:00").toLocaleDateString("fa-IR")}catch(e){return s}}
+function r1(x){return Math.round(x*10)/10}
+function defMeals(){return["صبحانه","میان‌وعده ۱","ناهار","میان‌وعده ۲","شام"].map(function(n){return{id:U(),name:n,items:[]}})}
+function save(){try{localStorage.setItem("gym5",JSON.stringify(st));scheduleSync()}catch(e){}}
+function sv(){save();render()}
+function cp(){return st.progs.filter(function(p){return p.id===st.pid})[0]||st.progs[0]||null}
+function cs(){var p=cp();if(!p.sessions.length)p.sessions.push({id:U(),name:"جلسه ۱",ex:[]});if(st.si>=p.sessions.length)st.si=0;return p.sessions[st.si]}
+function normalizeState(){
+  st.body=st.body||[];st.prs=st.prs||{};
+  if(!st.prof)st.prof={h:194,lo:95,hi:100,age:30,gender:"male"};
+  if(!st.prof.age)st.prof.age=30;if(!st.prof.gender)st.prof.gender="male";
+  st.tg=st.tg||{k:2700,p:190};
+  st.meals=Array.isArray(st.meals)?st.meals:defMeals();
+  st.water=+st.water||0;st.supp=st.supp||[];
+  if(!st.sync)st.sync={url:"",token:"",last:0,auto:true};
+  st.workoutActive=!!st.workoutActive;
+  st.logs=st.logs||{};st.hist=st.hist||[];
+  st.r=+st.r||0;st.si=+st.si||0;st.week=+st.week||1;
+  if(["auto","light","dark"].indexOf(st.themeMode)<0)st.themeMode="auto";
+  if(!Array.isArray(st.progs)||!st.progs.length)st=seed();
+  if(!st.progs.some(function(p){return p.id===st.pid}))st.pid=st.progs[0].id;
+  if(["d","w","p","b","f","h","r"].indexOf(st.tab)<0)st.tab="d";
+  st.progs.forEach(function(p){if(!Array.isArray(p.sessions))p.sessions=[];p.sessions.forEach(function(s){if(!Array.isArray(s.ex))s.ex=[]})});
+  st.meals.forEach(function(m){if(!Array.isArray(m.items))m.items=[]});
+  if(st.tab==="w")st.workoutActive=true;
+}
+function LK(e,u,w){return cp().id+"|"+(w||st.week)+"|"+cs().id+"|"+e.id+"|"+u}
+function prev(e,u){for(var w=st.week-1;w>=1;w--){var l=st.logs[LK(e,u,w)];if(l&&l.w&&l.r)return "هفته "+w+": "+l.w+" × "+l.r}return ""}
+function epley(w,r){if(!w||!r)return 0;return Math.round(w*(1+r/30)*10)/10}
+function getPR(n){return st.prs[n]||0}
+function checkPR(e,log){if(!log||!log.w||!log.r)return false;var est=epley(+log.w,+log.r);var cur=st.prs[e.n]||0;if(est>cur){st.prs[e.n]=est;return true}return false}
+function applyTheme(){var mode=st.themeMode||"auto";if(mode==="auto"){document.documentElement.removeAttribute("data-theme")}else{document.documentElement.setAttribute("data-theme",mode)}var dark=mode==="dark"||(mode==="auto"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches);var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=dark?"#1A1815":"#FAF7F2"}
+function themeIcon(){var m=st.themeMode||"auto";return m==="light"?"sun":m==="dark"?"moon":"auto"}
+function cycleTheme(){var m=st.themeMode||"auto";st.themeMode=m==="auto"?"dark":m==="dark"?"light":"auto";applyTheme();save();render()}
+var syncTimer=null;
+function scheduleSync(){if(!st.sync||!st.sync.url||!st.sync.auto)return;if(syncTimer)clearTimeout(syncTimer);syncTimer=setTimeout(doSync,3000)}
+function doSync(){if(!st.sync||!st.sync.url)return;var data=JSON.stringify({token:st.sync.token,action:"save",data:JSON.stringify(st)});setSyncInd("work");fetch(st.sync.url,{method:"POST",body:data,headers:{"Content-Type":"text/plain"}}).then(function(r){return r.text()}).then(function(t){try{var o=JSON.parse(t);if(o.ok){st.sync.last=Date.now();localStorage.setItem("gym5",JSON.stringify(st));setSyncInd("ok")}else setSyncInd("err")}catch(e){setSyncInd("err")}}).catch(function(e){setSyncInd("err")})}
+function doLoad(){if(!st.sync||!st.sync.url)return;setSyncInd("work");var sep=st.sync.url.indexOf("?")>=0?"&":"?";var url=st.sync.url+sep+"action=load&token="+encodeURIComponent(st.sync.token||"");fetch(url).then(function(r){return r.json()}).then(function(o){if(o&&o.ok&&o.data){try{var d=typeof o.data==="string"?JSON.parse(o.data):o.data;if(d&&d.progs){var cfg=st.sync,theme=st.themeMode;d.sync=cfg;d.themeMode=theme;st=d;normalizeState();sv();setSyncInd("ok");alert("داده‌ها از Cloud بازیابی شد");return}}catch(e){}}setSyncInd("err");alert("بازیابی از Cloud ناموفق بود")}).catch(function(){setSyncInd("err");alert("اتصال به Cloud برقرار نشد")})}
+function setSyncInd(s){var el=document.getElementById("syncDot");if(el)el.className="sync-dot "+(s||"off");var tx=document.getElementById("syncText");if(tx)tx.textContent=s==="ok"?"همگام‌شده":s==="work"?"در حال همگام‌سازی":s==="err"?"خطای همگام‌سازی":"آفلاین"}
+function CH(b,pr){var W=320,H=110,vs=b.map(function(x){return x.w}).concat([pr.lo,pr.hi]),mn=Math.min.apply(null,vs)-2,mx=Math.max.apply(null,vs)+2,X=function(i){return b.length<2?W/2:10+i*(W-20)/(b.length-1)},Y=function(v){return H-8-(v-mn)/(mx-mn)*(H-16)};
+return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" style="direction:ltr"><rect x="0" y="'+Y(pr.hi)+'" width="'+W+'" height="'+(Y(pr.lo)-Y(pr.hi))+'" fill="var(--ok)" opacity=".15"/><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="'+b.map(function(x,i){return X(i)+","+Y(x.w)}).join(" ")+'"/>'+b.map(function(x,i){return'<circle cx="'+X(i)+'" cy="'+Y(x.w)+'" r="3" fill="var(--ac)"/>'}).join("")+"</svg>"}
+function lineChart(arr,key,label){var W=320,H=90,vs=arr.map(function(x){return x[key]}).filter(function(v){return v}),mn=Math.min.apply(null,vs.length?vs:[0])-1,mx=Math.max.apply(null,vs.length?vs:[1])+1,X=function(i){return arr.length<2?W/2:10+i*(W-20)/(arr.length-1)},Y=function(v){return H-6-(v-mn)/(mx-mn||1)*(H-14)};
+return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" style="direction:ltr"><polyline fill="none" stroke="var(--ac)" stroke-width="2" points="'+arr.map(function(x,i){return X(i)+","+Y(x[key])}).join(" ")+'"/>'+arr.map(function(x,i){return'<circle cx="'+X(i)+'" cy="'+Y(x[key])+'" r="2.5" fill="var(--ac)"/>'}).join("")+'</svg><div class="lb">'+label+'</div>'}
+function barChart(vals,labels){var W=320,H=90,mx=Math.max.apply(null,vals.length?vals:[1]),bw=W/vals.length-3,X=function(i){return i*(W/vals.length)+1},Y=function(v){return H-4-(v/(mx||1))*(H-12)};
+return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" style="direction:ltr">'+vals.map(function(v,i){return'<rect x="'+X(i)+'" y="'+Y(v)+'" width="'+bw+'" height="'+(H-4-Y(v))+'" fill="var(--ac-soft)" rx="3"/>'}).join("")+labels.map(function(l,i){return'<text x="'+(X(i)+bw/2)+'" y="'+(H-1)+'" text-anchor="middle" font-size="8" fill="var(--tx-3)">'+l+'</text>'}).join("")+"</svg>"}
+function radarChart(vals,labels){var W=240,H=240,cx=W/2,cy=H/2,R=85,n=vals.length;var pt=function(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+var mx=Math.max.apply(null,vals.length?vals:[1]);
+var poly=vals.map(function(v,i){var p=pt(i,(v/(mx||1))*R);return p[0]+","+p[1]}).join(" ");
+var grid=[0.25,0.5,0.75,1].map(function(f){return'<polygon points="'+[0,1,2,3,4,5,6,7,8,9,10,11].slice(0,n).map(function(i){var p=pt(i,f*R);return p[0]+","+p[1]}).join(" ")+'" fill="none" stroke="var(--bd)" stroke-width="1"/>'}).join("");
+var axes=labels.map(function(l,i){var p=pt(i,R*1.15);return'<line x1="'+cx+'" y1="'+cy+'" x2="'+pt(i,R)[0]+'" y2="'+pt(i,R)[1]+'" stroke="var(--bd)" stroke-width="1"/><text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" font-size="9" fill="var(--tx)">'+l+'</text>'}).join("");
+return '<svg viewBox="0 0 '+W+" "+H+'" width="100%" style="direction:ltr;max-width:260px">'+grid+axes+'<polygon points="'+poly+'" fill="var(--ac)" fill-opacity=".2" stroke="var(--ac)" stroke-width="2"/></svg>'}
+
+/* Dashboard */
+function D(){
+  var days={};st.hist.forEach(function(h){days[h.d]=1});
+  var streak=0,td=new Date();td.setHours(0,0,0,0);
+  var tdStr=td.toLocaleDateString("fa-IR");
+  var yd=new Date(td);yd.setDate(yd.getDate()-1);
+  var ydStr=yd.toLocaleDateString("fa-IR");
+  if(!days[tdStr]&&!days[ydStr]){streak=0}
+  else{var cur=new Date(td);if(!days[tdStr])cur.setDate(cur.getDate()-1);while(days[cur.toLocaleDateString("fa-IR")]){streak++;cur.setDate(cur.getDate()-1)}}
+  var curYM=faYM(new Date().toLocaleDateString("fa-IR"));
+  var monthSessions=st.hist.filter(function(h){return faYM(h.d)===curYM}).length;
+  var totalVol=st.hist.reduce(function(s,h){return s+(h.vol||0)},0);
+  var prCount=Object.keys(st.prs).length;
+  var h='<div class="topbar"><div><div class="topbar-title">داشبورد</div><div class="topbar-sub"><span class="sync-dot" id="syncDot"></span> <span id="syncText">'+(st.sync&&st.sync.last?'همگام‌شده':'آفلاین')+'</span></div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" title="منو" data-a="more">'+svg("more",18)+'</button></div></div>';
+  h+='<div class="content">';
+  h+='<div class="hero"><div class="hero-num">'+streak+' <span style="font-size:18px">🔥</span></div><div class="hero-lbl">استریک تمرین</div></div>';
+  h+='<div class="stat-row"><div class="stat"><div class="stat-num">'+monthSessions+'</div><div class="stat-lbl">جلسه ماه</div></div><div class="stat"><div class="stat-num">'+(totalVol/1000).toFixed(1)+'k</div><div class="stat-lbl">حجم کل</div></div></div>';
+  h+='<div class="stat-row"><div class="stat"><div class="stat-num">'+prCount+'</div><div class="stat-lbl">رکورد PR</div></div><div class="stat"><div class="stat-num">'+st.hist.length+'</div><div class="stat-lbl">کل جلسات</div></div></div>';
+  var wv={};st.hist.forEach(function(h){if(h.w)wv[h.w]=(wv[h.w]||0)+(h.vol||0)});
+  var ws=Object.keys(wv).map(Number).sort(function(a,b){return a-b}).slice(-7);
+  if(ws.length){
+    h+='<div class="card"><div class="nm" style="font-size:12px">حجم هفتگی</div><div class="bars">';
+    var mx=Math.max.apply(null,ws.map(function(w){return wv[w]}));
+    ws.forEach(function(w,i){h+='<div class="bar-c'+(i===ws.length-1?" on":"")+'" style="height:'+(wv[w]/mx*100)+'%"></div>'});
+    h+='</div><div class="bar-lbls">';
+    ws.forEach(function(w,i){h+='<div class="bar-lbl"'+(i===ws.length-1?' style="color:var(--ac);font-weight:600"':'')+'>'+w+'</div>'});
+    h+='</div></div>';
+  }
+  var p=cp(),s=cs();
+  h+='<div class="card" style="background:var(--ac-bg);border-color:var(--ac-soft);cursor:pointer" data-a="tab" data-v="w"><div class="top"><div class="ic" style="background:var(--ac);color:#fff">'+svg("play",18)+'</div><div style="flex:1"><div class="nm">'+E(p.name)+'</div><div class="en" style="direction:rtl;text-align:right">'+E(s.name)+' · هفته '+st.week+(st.workoutActive?' · <span style="color:var(--ok);font-weight:600">در حال تمرین</span>':'')+'</div></div></div></div>';
+  if(prCount){
+    h+='<div class="card" style="cursor:pointer" data-a="tab" data-v="r"><div class="nm" style="font-size:12px;margin-bottom:8px">🏆 رکوردهای شخصی</div>';
+    Object.keys(st.prs).map(function(k){return{name:k,val:st.prs[k]}}).sort(function(a,b){return b.val-a.val}).slice(0,3).forEach(function(pr){h+='<div class="h"><span>'+E(pr.name)+'</span><b style="color:var(--ac)">'+pr.val+' kg</b></div>'});
+    h+='</div>';
+  }
+  if(st.hist.length){
+    h+='<div class="card"><div class="nm" style="font-size:12px;margin-bottom:8px">آخرین جلسات</div>';
+    st.hist.slice().reverse().slice(0,3).forEach(function(x){h+='<div class="h"><span>'+E(x.d)+' · '+E(x.s)+'</span><b>'+(x.vol||0)+' kg</b></div>'});
+    h+='</div>';
+  }
+  h+='</div>';
+  return h;
+}
+
+/* Workout */
+function W(){var p=cp(),s=cs(),cir=p.type==="cir",h='<div class="topbar"><div><div class="topbar-title">'+E(s.name)+'</div><div class="topbar-sub">'+E(p.name)+' · هفته '+st.week+(st.workoutActive?' · <span style="color:var(--ok);font-weight:600">در حال تمرین</span>':'')+'</div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" data-a="ed">'+svg("edit",16)+'</button></div></div>';
+h+='<div class="content">';
+h+='<div class="bar"><select id="wk">';
+for(var w=1;w<=16;w++)h+='<option value="'+w+'"'+(w===st.week?" selected":"")+">هفته "+w+"</option>";
+h+='</select></div>';
+if(st.edit)h+='<div class="tabs"><button class="mini" data-a="rns">تغییر نام</button><button class="mini" data-a="dels">حذف جلسه</button><button class="mini" data-a="adds">＋ جلسه</button></div>';
+h+='<div class="tabs">';p.sessions.forEach(function(x,i){h+='<div class="tab'+(i===st.si?" on":"")+'" data-a="ss" data-i="'+i+'">'+E(x.name)+'</div>'});h+='</div>';
+if(cir&&!st.edit){h+='<div class="tabs">';for(var r=0;r<p.rounds;r++)h+='<div class="tab'+(r===st.r?" on":"")+'" data-a="rr" data-i="'+r+'">دور '+(r+1)+"</div>";h+='</div>'}
+if(!st.edit)h+='<div class="prog"><i></i></div>';
+if(!s.ex.length)h+='<div class="note">این جلسه حرکتی ندارد. دکمه ویرایش را بزن.</div>';
+s.ex.forEach(function(e,i){var d=cir&&(st.logs[LK(e,st.r)]||{}).d;var pr=getPR(e.n);
+h+='<div class="card'+(d?" done":"")+'"><div class="top"><div class="ic">'+E(e.ic)+'</div><div style="flex:1;min-width:0"><div class="nm">'+(pr?'<span class="pr-badge">PR</span>':"")+(i+1)+". "+E(e.n)+'</div><div class="en">'+E(e.en)+(pr?' · ۱RM: '+pr:'')+'</div></div>'+(st.edit?'<span class="ctl"><button class="mini" data-a="up" data-i="'+i+'">↑</button><button class="mini" data-a="dn" data-i="'+i+'">↓</button><button class="mini" data-a="ex" data-i="'+i+'">✏️</button></span>':'<span class="tag">'+(cir?"ناتوانی":e.sets+"×"+E(e.reps))+"</span>")+'</div>';
+if(!st.edit){if(cir)h+=R(e,i,st.r,"");else{for(var u=0;u<e.sets;u++)h+=R(e,i,u,"ست "+(u+1));h+='<div class="tabs"><button class="mini" data-a="as" data-i="'+i+'">＋ ست</button><button class="mini" data-a="rs" data-i="'+i+'">− ست</button><span class="lb" style="margin:auto">استراحت '+e.rest+"s</span></div>"}}
+h+="</div>"});
+if(st.edit)h+='<button class="btn sec" data-a="ex" data-i="-1">＋ حرکت جدید</button>';else if(s.ex.length)h+='<button class="btn" data-a="fin">پایان جلسه و ثبت</button>';
+h+='</div>';
+return h}
+function R(e,i,u,lb){var k=LK(e,u),l=st.logs[k]||{},hn=prev(e,u);
+return '<div class="row">'+(lb?'<span class="lb sl">'+lb+"</span>":"")+'<input inputmode="decimal" placeholder="کیلو" data-k="'+k+'" data-f="w" value="'+E(l.w)+'"><input inputmode="numeric" placeholder="تکرار" data-k="'+k+'" data-f="r" value="'+E(l.r)+'"><input class="rpe" inputmode="numeric" placeholder="RPE" data-k="'+k+'" data-f="rpe" value="'+E(l.rpe)+'"><button class="chk'+(l.d?" on":"")+'" data-a="chk" data-i="'+i+'" data-u="'+u+'">✓</button></div>'+(hn?'<div class="hint">'+hn+"</div>":"")}
+
+/* Programs */
+function P(){var h='<div class="topbar"><div><div class="topbar-title">دوره‌ها</div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" title="منو" data-a="more">'+svg("more",18)+'</button></div></div><div class="content">';
+st.progs.forEach(function(p,i){h+='<div class="card'+(p.id===st.pid?" act":"")+'"><div class="top"><div style="flex:1"><div class="nm">'+E(p.name)+'</div><div class="en" style="direction:rtl;text-align:right">'+(p.type==="cir"?"دورانی · "+p.rounds+" دور":"معمولی")+" · "+p.sessions.length+' جلسه</div></div><span class="ctl"><button class="mini'+(p.id===st.pid?" on":"")+'" data-a="pa" data-i="'+i+'">'+(p.id===st.pid?"فعال":"انتخاب")+'</button><button class="mini" data-a="pr" data-i="'+i+'">گزارش</button><button class="mini" data-a="pe" data-i="'+i+'">✏️</button></span></div></div>'});
+h+='<button class="btn" data-a="pn">＋ دوره جدید</button></div>';
+return h}
+
+/* Body */
+function B(){var pr=st.prof,b=st.body.slice().sort(function(a,c){return a.d<c.d?-1:1}),kv=function(k,v){return'<div class="h"><span>'+k+"</span><b>"+v+"</b></div>"},h='<div class="topbar"><div><div class="topbar-title">بدن</div><div class="topbar-sub">قد '+pr.h+'cm · '+(pr.gender==="male"?"آقا":"خانم")+' · '+pr.age+' سال</div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" data-a="bp">'+svg("edit",16)+'</button></div></div>';
+h+='<div class="content"><button class="btn" data-a="bn">＋ ثبت اندازه‌گیری</button>';
+if(!b.length){h+='<div class="note">هر هفته وزن و دورها را ثبت کن.</div></div>';return h}
+var L=b[b.length-1],F0=b[0],hm=pr.h/100,bmi=L.w/(hm*hm),cat=bmi<18.5?"کمبود وزن":bmi<25?"نرمال":bmi<30?"اضافه وزن":"چاقی",inch=pr.h/2.54-60,nt=[],dd=(new Date(L.d)-new Date(F0.d))/864e5,since=(new Date(TD())-new Date(L.d))/864e5;
+h+='<div class="card" style="margin-top:8px"><div class="nm" style="font-size:13px;margin-bottom:6px">تحلیل بدن</div>'+CH(b,pr)+kv("وزن فعلی",L.w+" kg")+kv("BMI",r1(bmi)+" ("+cat+")")+kv("بازه نرمال BMI",r1(18.5*hm*hm)+"-"+r1(24.9*hm*hm)+" kg")+kv("وزن ایده‌آل",r1(50+2.3*inch)+" / "+r1(48+2.7*inch)+" kg");
+if(pr.gender==="male"&&L.wa&&L.ne&&+L.wa>+L.ne){var bf=86.010*Math.log10(L.wa-L.ne)-70.041*Math.log10(pr.h*0.393701)+36.76;if(isFinite(bf)){var ffm=L.w*(1-bf/100);h+=kv("درصد چربی (Navy)",r1(bf)+"٪")+kv("توده بدون چربی",r1(ffm)+" kg")}}
+else if(pr.gender==="female"&&L.wa&&L.ne&&L.hp&&(+L.wa+ +L.hp)>+L.ne){var bff=163.205*Math.log10(L.wa+L.hp-L.ne)-97.684*Math.log10(pr.h*0.393701)-78.387;if(isFinite(bff)){var ffmf=L.w*(1-bff/100);h+=kv("درصد چربی (Navy)",r1(bff)+"٪")+kv("توده بدون چربی",r1(ffmf)+" kg")}}
+if(L.wa){var wh=L.wa/pr.h;h+=kv("دور شکم به قد",Math.round(wh*100)/100)}
+if(F0!==L){[["wa","شکم"],["ch","سینه"],["sh","شانه"],["ar","بازو"],["th","ران"],["ca","ساق"],["ne","گردن"],["fa","ساعد"],["hp","باسن"]].forEach(function(f){if(F0[f[0]]&&L[f[0]])h+=kv("تغییر "+f[1],(L[f[0]]-F0[f[0]]>0?"+":"")+r1(L[f[0]]-F0[f[0]])+"cm")})}
+if(b.length>1&&dd>=3){var wk=dd/7,av=(L.w-F0.w)/wk,pc=av/L.w*100;h+=kv("تغییر کل",r1(L.w-F0.w)+" kg در "+r1(wk)+" هفته")+kv("میانگین هفتگی",r1(av)+" kg ("+r1(pc)+"٪)");
+ if(av<0){nt.push(pc<-1.25?"سرعت کاهش زیاد است؛ کالری را بالا ببر.":pc<=-0.4?"سرعت مناسب است.":"کاهش آهسته است.")}}
+nt.push("BMI برای افراد عضلانی چربی را بیشتر نشان می‌دهد. این تحلیل عمومی است.");
+if(since>7)nt.unshift("بیش از یک هفته از آخرین ثبت گذشته.");
+h+='<div class="note">'+nt.join("<br>")+'</div></div>';
+var rvals=[],rlbls=[];[["wa","شکم"],["ch","سینه"],["sh","شانه"],["ar","بازو"],["th","ران"],["ca","ساق"]].forEach(function(f){if(L[f[0]]){rvals.push(L[f[0]]);rlbls.push(f[1])}});
+if(rvals.length>=3)h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">رادار دورها</div><div style="display:flex;justify-content:center">'+radarChart(rvals,rlbls)+'</div></div>';
+if(b.length>=2){h+='<div class="card">'+lineChart(b,"w","وزن (kg)")+'</div>';if(b.some(function(x){return x.wa}))h+='<div class="card">'+lineChart(b.filter(function(x){return x.wa}),"wa","دور شکم (cm)")+'</div>'}
+b.slice().reverse().forEach(function(x){h+='<div class="h" data-a="be" data-id="'+x.id+'"><span>'+FD(x.d)+'</span><span>'+x.w+'kg'+(x.wa?" · شکم "+x.wa:"")+'</span></div>'});
+h+='</div>';return h}
+
+/* Food */
+function F(){var t=st.tg,k=0,p=0,h='<div class="topbar"><div><div class="topbar-title">غذا</div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" title="هدف روزانه" data-a="ft">'+svg("target",16)+'</button><button class="icon-btn" data-a="ed">'+svg("edit",16)+'</button></div></div><div class="content">';
+st.meals.forEach(function(m){m.items.forEach(function(i){k+=N(i.k)||0;p+=N(i.p)||0})});
+var bar=function(l,v,g,u){return'<div class="lb">'+l+": "+Math.round(v)+" / "+g+u+'</div><div class="prog"><i style="width:'+Math.min(100,g?v/g*100:0)+'%"></i></div>'};
+h+='<div class="card"><div class="nm" style="font-size:12px;margin-bottom:6px">جمع روزانه</div>'+bar("کالری",k,t.k," kcal")+bar("پروتئین",p,t.p," g")+'</div>';
+var pr=st.prof,b=st.body.slice().sort(function(a,c){return a.d<c.d?-1:1});
+if(b.length&&pr.age){var Lw=b[b.length-1].w;var bmr=pr.gender==="male"?10*Lw+6.25*pr.h-5*pr.age+5:10*Lw+6.25*pr.h-5*pr.age-161;var tdee=Math.round(bmr*1.55);h+='<div class="note">TDEE تخمینی: '+tdee+' kcal · کاهش: '+(tdee-500)+' · افزایش: '+(tdee+400)+'</div>'}
+h+='<div class="card"><div class="top"><div class="nm" style="flex:1">آب امروز: '+st.water+' لیوان</div><button class="mini" data-a="wplus">＋</button><button class="mini" data-a="wminus">−</button></div><div class="water-cups">';
+for(var i=0;i<8;i++)h+='<div class="water-cup'+(i<st.water?" on":"")+'" data-a="wcup" data-i="'+(i+1)+'">💧</div>';
+h+='</div></div>';
+st.meals.forEach(function(m,mi){var mk=0,mp=0;m.items.forEach(function(i){mk+=N(i.k)||0;mp+=N(i.p)||0});
+h+='<div class="card"><div class="top"><div class="ic">🍽️</div><div style="flex:1"><div class="nm">'+E(m.name)+'</div><div class="en" style="direction:rtl;text-align:right">'+Math.round(mk)+" kcal · "+Math.round(mp)+'g پروتئین</div></div>'+(st.edit?'<span class="ctl"><button class="mini" data-a="mu" data-m="'+mi+'">↑</button><button class="mini" data-a="md" data-m="'+mi+'">↓</button><button class="mini" data-a="mm" data-m="'+mi+'">✏️</button></span>':"")+'</div>';
+m.items.forEach(function(i,ii){h+='<div class="h" data-a="fi" data-m="'+mi+'" data-i="'+ii+'"><span>'+E(i.n)+(i.a?" · "+E(i.a):"")+'</span><span>'+(N(i.k)?N(i.k)+" kcal":"")+(N(i.p)?" · "+N(i.p)+"g":"")+'</span></div>'});
+h+='<button class="mini" style="margin-top:6px" data-a="fa" data-m="'+mi+'">＋ مورد غذایی</button></div>'});
+if(st.edit)h+='<button class="btn sec" data-a="mn">＋ وعده جدید</button>';
+h+='</div>';return h}
+
+/* History */
+function H(){var h='<div class="topbar"><div><div class="topbar-title">تاریخچه</div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" title="منو" data-a="more">'+svg("more",18)+'</button></div></div><div class="content">';
+if(!st.hist.length){h+='<div class="note">هنوز جلسه‌ای ثبت نشده.</div></div>';return h}
+st.hist.slice().reverse().slice(0,60).forEach(function(x){h+='<div class="h"><span>'+E(x.d)+(x.s?" · "+E(x.s):"")+(x.w?" · هفته "+x.w:"")+'</span><span>'+(x.n?x.n+" ست · ":"")+(x.vol||0)+' kg</span></div>'});
+h+='</div>';return h}
+
+/* Reports */
+function RPT(){var h='<div class="topbar"><div><div class="topbar-title">گزارش‌ها</div></div><div class="topbar-actions"><button class="icon-btn" title="تغییر تم" data-a="themeBtn">'+svg(themeIcon(),16)+'</button><button class="icon-btn" title="منو" data-a="more">'+svg("more",18)+'</button></div></div><div class="content">';
+h+='<div class="note">پیشرفت کامل تمرین و بدن در یک نگاه</div>';
+
+// 1. Weight progression
+var b=st.body.slice().sort(function(a,c){return a.d<c.d?-1:1});
+if(b.length>=2){
+  h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">📈 پیشرفت وزن</div>'+lineChart(b,"w","وزن (kg)")+'</div>';
+  var F0=b[0],L=b[b.length-1];var chg=r1(L.w-F0.w);
+  h+='<div class="card"><div class="h"><span>شروع</span><b>'+F0.w+' kg</b></div><div class="h"><span>فعلی</span><b>'+L.w+' kg</b></div><div class="h"><span>تغییر</span><b style="color:'+(chg<0?'var(--ok)':'var(--warn)')+'">'+(chg>0?'+':'')+chg+' kg</b></div></div>';
+}
+
+// 2. Body measurements chart
+if(b.length>=2){
+  var hasW=false,hasWa=false,hasAr=false,hasTh=false;
+  b.forEach(function(x){if(x.w)hasW=true;if(x.wa)hasWa=true;if(x.ar)hasAr=true;if(x.th)hasTh=true});
+  if(hasWa){h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">📏 دور شکم</div>'+lineChart(b.filter(function(x){return x.wa}),"wa","دور شکم (cm)")+'</div>'}
+  if(hasAr){h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">💪 دور بازو</div>'+lineChart(b.filter(function(x){return x.ar}),"ar","دور بازو (cm)")+'</div>'}
+  if(hasTh){h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">🦵 دور ران</div>'+lineChart(b.filter(function(x){return x.th}),"th","دور ران (cm)")+'</div>'}
+}
+
+// 3. Exercise PRs (1RM progression)
+var prKeys=Object.keys(st.prs);
+if(prKeys.length){
+  h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:8px">🏆 رکوردهای شخصی (۱RM)</div>';
+  prKeys.map(function(k){return{name:k,val:st.prs[k]}}).sort(function(a,b){return b.val-a.val}).forEach(function(pr){
+    h+='<div class="h"><span>'+E(pr.name)+'</span><b style="color:var(--gold)">'+pr.val+' kg</b></div>';
+  });
+  h+='</div>';
+}
+
+// 4. Volume per exercise (best sets over time)
+var exData={};
+for(var k in st.logs){
+  var q=k.split("|");
+  var l=st.logs[k];
+  if(!l.w||!l.r)continue;
+  var exId=q[3],week=+q[1];
+  var vol=(+l.w)*(+l.r);
+  if(!exData[exId])exData[exId]={name:"",weeks:{}};
+}
+// Build exercise name map
+st.progs.forEach(function(p){p.sessions.forEach(function(s){s.ex.forEach(function(e){if(exData[e.id])exData[e.id].name=e.n})})});
+// Fill weeks
+for(var k in st.logs){
+  var q=k.split("|");var l=st.logs[k];
+  if(!l.w||!l.r)continue;
+  var exId=q[3],week=+q[1];var vol=(+l.w)*(+l.r);
+  if(exData[exId])exData[exId].weeks[week]=(exData[exId].weeks[week]||0)+vol;
+}
+var exEntries=Object.keys(exData).map(function(id){return{id:id,name:exData[id].name,weeks:exData[id].weeks}}).filter(function(x){return x.name&&Object.keys(x.weeks).length>=2});
+if(exEntries.length){
+  h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:8px">📊 حجم تمرین هر حرکت</div>';
+  exEntries.slice(0,10).forEach(function(ex){
+    var ws=Object.keys(ex.weeks).map(Number).sort(function(a,b){return a-b});
+    var vals=ws.map(function(w){return ex.weeks[w]});
+    h+='<div style="margin-bottom:10px"><div class="nm" style="font-size:11px;margin-bottom:2px">'+E(ex.name)+'</div>'+barChart(vals,ws.map(String))+'</div>';
+  });
+  h+='</div>';
+}
+
+// 5. Total volume progression
+var wv={};st.hist.forEach(function(h){if(h.w)wv[h.w]=(wv[h.w]||0)+(h.vol||0)});
+var ws=Object.keys(wv).map(Number).sort(function(a,b){return a-b});
+if(ws.length>=2){
+  h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">💪 حجم کل تمرین هفتگی</div>'+barChart(ws.map(function(w){return wv[w]}),ws.map(String))+'</div>';
+}
+
+// 6. Session count
+if(st.hist.length){
+  var monthCount={};
+  st.hist.forEach(function(h){var m=faYM(h.d);if(m)monthCount[m]=(monthCount[m]||0)+1});
+  h+='<div class="card"><div class="nm" style="font-size:13px;margin-bottom:6px">📅 جلسات ماهانه</div>';
+  Object.keys(monthCount).sort(function(a,b){var pa=a.split("-"),pb=b.split("-");return (+pb[0]-+pa[0])||(+pb[1]-+pa[1])}).slice(0,6).forEach(function(m){h+='<div class="h"><span>'+m.replace("-","/")+'</span><b>'+monthCount[m]+' جلسه</b></div>'});
+  h+='</div>';
+}
+
+if(!b.length&&!prKeys.length&&!st.hist.length){
+  h+='<div class="note">هنوز داده‌ای ثبت نشده. بعد از چند جلسه تمرین و اندازه‌گیری، اینجا پیشرفتت را ببین.</div>';
+}
+h+='</div>';return h}
+
+/* Render */
+function render(){
+  normalizeState();
+  applyTheme();
+  var app=$("app");
+  var views={d:D,w:W,p:P,b:B,f:F,h:H,r:RPT};
+  app.innerHTML=views[st.tab]();
+  var bb='<div class="bottombar">';
+  bb+='<div class="bb-tab'+(st.tab==="d"?" on":"")+'" data-a="tab" data-v="d"><div class="bb-icon">'+svg("home")+'</div><div class="bb-label">خانه</div></div>';
+  bb+='<div class="bb-tab'+(st.tab==="w"?" on":"")+'" data-a="tab" data-v="w"><div class="bb-icon">'+svg("workout")+'</div><div class="bb-label">تمرین</div></div>';
+  bb+='<div class="bb-tab'+(st.tab==="p"?" on":"")+'" data-a="tab" data-v="p"><div class="bb-icon">'+svg("programs")+'</div><div class="bb-label">دوره‌ها</div></div>';
+  bb+='<div class="bb-tab'+(st.tab==="b"?" on":"")+'" data-a="tab" data-v="b"><div class="bb-icon">'+svg("body")+'</div><div class="bb-label">بدن</div></div>';
+  bb+='<div class="bb-tab'+(st.tab==="f"?" on":"")+'" data-a="tab" data-v="f"><div class="bb-icon">'+svg("food")+'</div><div class="bb-label">غذا</div></div>';
+  bb+='<div class="bb-tab'+(st.tab==="r"?" on":"")+'" data-a="tab" data-v="r"><div class="bb-icon">'+svg("report")+'</div><div class="bb-label">گزارش</div></div>';
+  bb+='</div>';
+  app.innerHTML+=bb;
+  upd();
+  if(st.sync&&st.sync.url&&st.sync.last)setSyncInd("ok");else if(st.sync&&st.sync.url)setSyncInd("err");else setSyncInd("off");
+}
+function upd(){var b=document.querySelector(".prog i");if(!b||st.tab!=="w")return;var p=cp(),s=cs(),t=0,d=0;s.ex.forEach(function(e){if(p.type==="cir"){t++;if((st.logs[LK(e,st.r)]||{}).d)d++}else for(var u=0;u<e.sets;u++){t++;if((st.logs[LK(e,u)]||{}).d)d++}});b.style.width=(t?d/t*100:0)+"%"}
+
+/* More menu */
+function showMore(){$("moreOverlay").className="more-overlay on";var ms=$("moreSheet");ms.className="more-sheet on";
+ms.innerHTML='<div style="padding:8px 0"><div class="nm" style="padding:8px;font-size:13px;color:var(--tx-2)">منو</div>'+
+'<div class="more-item" data-a="tab" data-v="h">'+svg("history")+'<span>تاریخچه</span></div>'+
+'<div class="more-item" data-a="sync">'+svg("sync")+'<span>همگام‌سازی ابری</span></div>'+
+'<div class="more-item" data-a="loadCloud">'+svg("download")+'<span>دریافت از Cloud</span></div>'+
+'<div class="more-item" data-a="bk">'+svg("download")+'<span>پشتیبان‌گیری / بازیابی</span></div>'+
+'<div class="more-item" data-a="exp">'+svg("download")+'<span>خروجی JSON</span></div>'+
+'<div class="more-item" data-a="imp">'+svg("upload")+'<span>ورودی JSON</span></div>'+
+'<div class="more-item" data-a="closeMore" style="color:var(--tx-3)">'+svg("close")+'<span>بستن</span></div>'+
+'</div>'}
+function hideMore(){$("moreOverlay").className="more-overlay";$("moreSheet").className="more-sheet"}
+
+/* Modal */
+function M(t,f,ok,o){o=o||{};var m=$("md"),h='<div class="mb"><div class="nm" style="margin-bottom:8px">'+t+'</div>'+(o.msg?'<div class="note">'+o.msg+"</div>":"");
+f.forEach(function(x){h+='<label class="lb">'+x.l+"</label>"+(x.t==="sel"?'<select id="f_'+x.k+'">'+x.o.map(function(q){return'<option value="'+q[0]+'"'+(q[0]===x.v?" selected":"")+">"+q[1]+"</option>"}).join("")+"</select>":x.t==="ta"?'<textarea id="f_'+x.k+'" rows="12">'+E(x.v)+"</textarea>":'<input id="f_'+x.k+'" '+(x.t==="num"?'inputmode="decimal" ':x.t==="date"?'type="date" ':'')+'value="'+E(x.v)+'">')});
+h+='<button class="btn" id="mo">'+(o.okl||"ذخیره")+"</button>"+(o.del?'<button class="btn dng" id="mx">'+o.del[0]+"</button>":"")+'<button class="btn sec" id="mc">انصراف</button></div>';
+m.innerHTML=h;m.className="on";m.onclick=function(e){if(e.target===m)m.className=""};$("mc").onclick=function(){m.className=""};
+$("mo").onclick=function(){var r={};f.forEach(function(x){r[x.k]=x.t==="num"?D2($("f_"+x.k).value):$("f_"+x.k).value});m.className="";ok(r)};
+if(o.del)$("mx").onclick=function(){m.className="";o.del[1]()}}
+
+/* Exercise picker */
+var pickState={group:"",search:"",selected:null,manual:false};
+function EM(i){var p=cp(),s=cs(),n=i<0,e=n?{id:U(),n:"",en:"",ic:"🏋️",sets:3,reps:"8-12",rest:90}:s.ex[i];
+pickState={group:"",search:"",selected:null,manual:false,exData:e,isNew:n,editIndex:i};renderPicker()}
+function renderPicker(){var m=$("md");
+var h='<div class="mb"><div class="nm" style="margin-bottom:8px">'+(pickState.isNew?"حرکت جدید":"ویرایش حرکت")+'</div>';
+h+='<label class="lb">گروه عضلانی:</label><div class="chips">';
+EX_GROUPS.forEach(function(g){h+='<div class="chip'+(pickState.group===g?" on":"")+'" data-a="pgrp" data-g="'+E(g)+'">'+EX_IC[g]+" "+E(g)+'</div>'});
+h+='<div class="chip'+(pickState.manual?" on":"")+'" data-a="pman">✍️ دستی</div></div>';
+if(pickState.manual){
+  h+='<label class="lb">نام حرکت</label><input id="f_n" value="'+E(pickState.exData.n)+'" placeholder="مثلاً پرس سینه هالتر">';
+  h+='<label class="lb">نام انگلیسی (اختیاری)</label><input id="f_en" value="'+E(pickState.exData.en)+'">';
+  h+='<label class="lb">آیکون (یک ایموجی)</label><input id="f_ic" value="'+E(pickState.exData.ic)+'" maxlength="2">';
+}else if(pickState.group){
+  h+='<input class="search" id="f_search" placeholder="🔍 جستجوی حرکت..." value="'+E(pickState.search)+'">';
+  var list=EX_LIB[pickState.group];var srch=pickState.search.toLowerCase();
+  h+='<div class="exlist">';var shown=0;
+  list.forEach(function(x,idx){if(srch&&x[0].toLowerCase().indexOf(srch)<0&&x[1].toLowerCase().indexOf(srch)<0)return;shown++;var sel=pickState.selected&&pickState.selected[0]===x[0];
+  h+='<div class="exitem'+(sel?" act":"")+'" data-a="psel" data-i="'+idx+'"><div class="ic">'+x[2]+'</div><div style="flex:1"><div class="nm" style="font-size:13px">'+x[0]+'</div><div class="en">'+x[1]+'</div></div></div>'});
+  if(!shown)h+='<div class="note">پیدا نشد.</div>';
+  h+='</div>';
+}
+if(pickState.selected||pickState.manual||!pickState.isNew){
+  var cfg=pickState.selected||pickState.exData;
+  var p=cp();
+  if(p.type==="std"){
+    h+='<label class="lb">تعداد ست</label><input id="f_sets" inputmode="decimal" value="'+(cfg.sets||pickState.exData.sets||3)+'">';
+    h+='<label class="lb">تکرار هدف</label><input id="f_reps" value="'+(cfg.reps||pickState.exData.reps||"8-12")+'">';
+    h+='<label class="lb">استراحت (ثانیه)</label><input id="f_rest" inputmode="decimal" value="'+(cfg.rest||pickState.exData.rest||90)+'">';
+  }
+  h+='<button class="btn" id="mo">'+(pickState.isNew?"افزودن":"ذخیره")+'</button>';
+}
+if(!pickState.isNew)h+='<button class="btn dng" id="mx">حذف حرکت</button>';
+h+='<button class="btn sec" id="mc">انصراف</button></div>';
+m.innerHTML=h;m.className="on";
+$("mc").onclick=function(){m.className=""};
+var sg=$("f_search");
+if(sg){sg.oninput=function(){pickState.search=sg.value;renderPicker();setTimeout(function(){var f=$("f_search");f.focus();f.setSelectionRange(sg.value.length,sg.value.length)},0)}}
+if($("mo"))$("mo").onclick=function(){
+  var e=pickState.exData,p=cp(),s=cs();
+  if(pickState.manual){var nn=$("f_n").value.trim();if(!nn)return;e.n=nn;e.en=$("f_en").value;e.ic=$("f_ic").value||"🏋️"}
+  else if(pickState.selected){e.n=pickState.selected[0];e.en=pickState.selected[1];e.ic=pickState.selected[2]}
+  if(p.type==="std"){e.sets=Math.max(1,+$("f_sets").value||3);e.reps=$("f_reps").value||"8-12";e.rest=+$("f_rest").value||90}
+  if(pickState.isNew)s.ex.push(e);m.className="";sv()};
+if(!pickState.isNew&&$("mx"))$("mx").onclick=function(){cs().ex.splice(pickState.editIndex,1);m.className="";sv()};
+}
+
+/* Food picker */
+function IM(mi,ii){var m=st.meals[mi],n=ii<0,it=n?{id:U(),n:"",a:"",k:"",p:""}:m.items[ii];
+var m2=$("md");
+var h='<div class="mb"><div class="nm" style="margin-bottom:8px">'+(n?"مورد غذایی جدید":"ویرایش")+'</div>';
+h+='<input class="search" id="f_search" placeholder="🔍 جستجوی غذا...">';
+h+='<div class="exlist" id="foodlist"></div>';
+h+='<label class="lb">نام</label><input id="f_n" value="'+E(it.n)+'">';
+h+='<label class="lb">مقدار</label><input id="f_a" value="'+E(it.a)+'">';
+h+='<label class="lb">کالری</label><input id="f_k" inputmode="decimal" value="'+E(it.k)+'">';
+h+='<label class="lb">پروتئین (g)</label><input id="f_p" inputmode="decimal" value="'+E(it.p)+'">';
+h+='<button class="btn" id="mo">'+(n?"افزودن":"ذخیره")+'</button>'+(n?"":'<button class="btn dng" id="mx">حذف</button>')+'<button class="btn sec" id="mc">انصراف</button></div>';
+m2.innerHTML=h;m2.className="on";
+function renderFoodList(q){var fl=$("foodlist");var ql=q?q.toLowerCase():"";
+var matches=FOOD_LIB.filter(function(x){return!ql||x[0].toLowerCase().indexOf(ql)>=0}).slice(0,20);
+fl.innerHTML=matches.map(function(x){return'<div class="exitem" data-n="'+E(x[0])+'" data-amt="'+E(x[1])+'" data-k="'+x[2]+'" data-p="'+x[3]+'"><div style="flex:1"><div class="nm" style="font-size:13px">'+x[0]+'</div><div class="en">'+x[1]+'</div></div><span class="tag">'+x[2]+' kcal</span></div>'}).join("")||'<div class="note">پیدا نشد.</div>';
+fl.querySelectorAll(".exitem").forEach(function(el){el.onclick=function(){$("f_n").value=el.dataset.n;$("f_a").value=el.dataset.amt;$("f_k").value=el.dataset.k;$("f_p").value=el.dataset.p}})}
+renderFoodList("");
+$("f_search").oninput=function(){renderFoodList($("f_search").value)};
+$("mc").onclick=function(){m2.className=""};
+$("mo").onclick=function(){if(!$("f_n").value.trim())return;it.n=$("f_n").value.trim();it.a=$("f_a").value;it.k=$("f_k").value;it.p=$("f_p").value;if(n)m.items.push(it);m2.className="";sv()};
+if(!n)$("mx").onclick=function(){m.items.splice(ii,1);m2.className="";sv()};
+}
+
+/* Other modals */
+function MM(mi){var n=mi<0,m=n?{id:U(),name:"",items:[]}:st.meals[mi];M(n?"وعده جدید":"ویرایش وعده",[{k:"n",l:"نام وعده",v:m.name}],function(r){if(!r.n.trim())return;m.name=r.n.trim();if(n)st.meals.push(m);sv()},n?{}:{del:["حذف وعده",function(){st.meals.splice(mi,1);sv()}]})}
+function TM(){M("هدف روزانه",[{k:"k",l:"کالری (kcal)",v:st.tg.k,t:"num"},{k:"p",l:"پروتئین (g)",v:st.tg.p,t:"num"}],function(r){st.tg.k=N(r.k)||st.tg.k;st.tg.p=N(r.p)||st.tg.p;sv()})}
+function PRM(){var p=st.prof;M("مشخصات",[{k:"h",l:"قد (cm)",v:p.h,t:"num"},{k:"age",l:"سن",v:p.age,t:"num"},{k:"gender",l:"جنسیت",t:"sel",v:p.gender,o:[["male","آقا"],["female","خانم"]]},{k:"lo",l:"وزن هدف: حداقل",v:p.lo,t:"num"},{k:"hi",l:"وزن هدف: حداکثر",v:p.hi,t:"num"}],function(r){p.h=N(r.h)||p.h;p.age=N(r.age)||p.age;p.gender=r.gender;p.lo=N(r.lo)||p.lo;p.hi=N(r.hi)||p.hi;if(p.lo>p.hi){var x=p.lo;p.lo=p.hi;p.hi=x}sv()})}
+function BM(id){var e=id?st.body.filter(function(x){return x.id===id})[0]:null,n=!e;e=e||{id:U(),d:TD(),w:"",wa:"",ch:"",sh:"",ar:"",th:"",ca:"",ne:"",fa:"",hp:""};
+M(n?"اندازه‌گیری جدید":"ویرایش",[{k:"d",l:"تاریخ",v:e.d,t:"date"},{k:"w",l:"وزن (kg) — الزامی",v:e.w,t:"num"},{k:"wa",l:"دور شکم (cm)",v:e.wa,t:"num"},{k:"ne",l:"دور گردن",v:e.ne,t:"num"},{k:"ch",l:"دور سینه",v:e.ch,t:"num"},{k:"sh",l:"دور شانه",v:e.sh,t:"num"},{k:"ar",l:"دور بازو",v:e.ar,t:"num"},{k:"th",l:"دور ران",v:e.th,t:"num"},{k:"ca",l:"دور ساق",v:e.ca,t:"num"},{k:"fa",l:"دور ساعد",v:e.fa,t:"num"},{k:"hp",l:"دور باسن",v:e.hp,t:"num"}],function(r){if(!N(r.w))return;e.d=r.d||TD();e.w=N(r.w);["wa","ne","ch","sh","ar","th","ca","fa","hp"].forEach(function(f){e[f]=N(r[f])});if(n)st.body.push(e);sv()},n?{}:{del:["حذف",function(){st.body=st.body.filter(function(x){return x.id!==e.id});sv()}]})}
+function REP(i){var p=st.progs[i],nm={},sets=0,vol=0,wv={},ss={},pe={};
+p.sessions.forEach(function(s){s.ex.forEach(function(e){nm[e.id]=e.n})});
+for(var k in st.logs){var q=k.split("|");if(q[0]!==p.id)continue;var l=st.logs[k];if(!(l.d||(l.w&&l.r)))continue;var w=+q[1],v=(+l.w||0)*(+l.r||0);sets++;vol+=v;wv[w]=(wv[w]||0)+v;ss[w+"|"+q[2]]=1;if(l.w&&l.r){var e=pe[q[3]]||(pe[q[3]]={}),c=e[w];if(!c||+l.w>c.w||(+l.w===c.w&&+l.r>c.r))e[w]={w:+l.w,r:+l.r}}}
+var tx=["گزارش "+p.name,"نوع: "+(p.type==="cir"?"دورانی":"معمولی"),"جلسه‌ها: "+Object.keys(ss).length,"ست: "+sets,"حجم: "+Math.round(vol)+" kg",""];
+var ws=Object.keys(wv).map(Number).sort(function(a,b){return a-b});
+if(ws.length){tx.push("حجم هر هفته:");ws.forEach(function(w){tx.push("• هفته "+w+": "+Math.round(wv[w])+" kg")});tx.push("")}
+var ek=Object.keys(pe);
+if(ek.length){tx.push("پیشرفت:");ek.forEach(function(id){var e=pe[id],wk=Object.keys(e).map(Number).sort(function(a,b){return a-b}),a=e[wk[0]],z=e[wk[wk.length-1]],t="• "+(nm[id]||"?")+": "+a.w+"×"+a.r+" (هفته "+wk[0]+")";if(wk.length>1)t+=" ← "+z.w+"×"+z.r+" | "+(z.w-a.w>=0?"+":"")+r1(z.w-a.w)+"kg";tx.push(t)})}
+M("گزارش دوره",[{k:"j",l:"گزارش",t:"ta",v:tx.join("\n")}],function(){},{okl:"بستن"})}
+function PM(i){var n=i<0,p=n?{id:U(),name:"",type:"std",rounds:3,restEx:60,restRound:240,sessions:[{id:U(),name:"جلسه ۱",ex:[]}]}:st.progs[i],f=[{k:"name",l:"نام دوره",v:p.name}];
+if(n)f.push({k:"type",l:"نوع دوره",t:"sel",v:"std",o:[["std","معمولی"],["cir","دورانی"]]});
+else if(p.type==="cir")f.push({k:"rounds",l:"تعداد دور",v:p.rounds,t:"num"},{k:"restEx",l:"استراحت بین حرکت‌ها",v:p.restEx,t:"num"},{k:"restRound",l:"استراحت بعد از دور",v:p.restRound,t:"num"});
+M(n?"دوره جدید":"ویرایش دوره",f,function(r){if(!r.name.trim())return;p.name=r.name.trim();if(n){p.type=r.type;st.progs.push(p);st.pid=p.id;st.si=0;st.tab="w";st.workoutActive=true;st.edit=false;window.scrollTo(0,0)}else if(p.type==="cir"){p.rounds=Math.max(1,+r.rounds||3);p.restEx=+r.restEx||60;p.restRound=+r.restRound||240}sv()},n?{}:{del:["حذف دوره",function(){if(st.progs.length<2)return;st.progs.splice(i,1);st.pid=st.progs[0].id;st.si=0;sv()}]})}
+function SYNCM(){M("☁️ همگام‌سازی",[{k:"url",l:"URL وب‌اپلیکیشن Apps Script",v:st.sync.url},{k:"token",l:"توکن",v:st.sync.token},{k:"auto",l:"همگام‌سازی خودکار",t:"sel",v:st.sync.auto?"1":"0",o:[["1","روشن"],["0","خاموش"]]}],function(r){st.sync.url=r.url.trim();st.sync.token=r.token.trim();st.sync.auto=r.auto==="1";sv();if(st.sync.url)doSync()},{msg:'یک Google Sheet بساز → Extensions → Apps Script → کد Code.gs را کپی کن → TOKEN را تغییر بده → Deploy → Web App → Anyone → URL را اینجا بچسبان<br>برای بازیابی داده‌های ذخیره‌شده، بعد از تنظیم، از منو «دریافت از Cloud» استفاده کن.',okl:"ذخیره و همگام‌سازی"})}
+function EXPM(){var data=JSON.stringify(st,null,2);var blob=new Blob([data],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="gym-backup-"+TD()+".json";a.click();URL.revokeObjectURL(url)}
+function IMPM(){M("📥 ورودی JSON",[{k:"j",l:"متن فایل پشتیبان",t:"ta",v:""}],function(r){try{var o=JSON.parse(r.j);if(o&&o.progs){o.sync=st.sync;o.themeMode=st.themeMode;st=o;normalizeState();sv()}}catch(e){alert("JSON نامعتبر")}},{okl:"بازیابی"})}
+function BKM(){M("پشتیبان‌گیری / بازیابی",[{k:"j",l:"متن پشتیبان (برای ذخیره کپی کن، برای بازیابی بچسبان)",t:"ta",v:JSON.stringify(st)}],function(r){try{var o=JSON.parse(r.j);if(o&&o.progs){o.sync=st.sync;o.themeMode=st.themeMode;st=o;normalizeState();sv()}}catch(e){alert("JSON نامعتبر")}},{okl:"بازیابی از این متن"})}
+
+/* Actions - FIXED: proper switch structure, no extra brace */
+function A2(a,d,t){
+  switch(a){
+    case"more":showMore();return true;
+    case"closeMore":hideMore();return true;
+    case"themeBtn":cycleTheme();return true;
+    case"pr":REP(+d.i);return true;
+    case"bp":PRM();return true;
+    case"bn":BM();return true;
+    case"be":BM(d.id);return true;
+    case"ft":TM();return true;
+    case"fi":IM(+d.m,+d.i);return true;
+    case"fa":IM(+d.m,-1);return true;
+    case"mm":MM(+d.m);return true;
+    case"mn":MM(-1);return true;
+    case"sync":hideMore();SYNCM();return true;
+    case"loadCloud":hideMore();if(!st.sync.url){alert("ابتدا همگام‌سازی را تنظیم کن");return true}if(!confirm("داده‌های فعلی با نسخه Cloud جایگزین شود؟"))return true;doLoad();return true;
+    case"exp":hideMore();EXPM();return true;
+    case"imp":hideMore();IMPM();return true;
+    case"bk":hideMore();BKM();return true;
+    case"mu":case"md":var m=+d.m,j=a==="mu"?m-1:m+1;if(j>=0&&j<st.meals.length){var x=st.meals[m];st.meals[m]=st.meals[j];st.meals[j]=x;sv()}return true;
+    case"wplus":st.water=Math.min(20,st.water+1);sv();return true;
+    case"wminus":st.water=Math.max(0,st.water-1);sv();return true;
+    case"wcup":st.water=+d.i;sv();return true;
+    case"pgrp":pickState.group=d.g;pickState.search="";pickState.selected=null;renderPicker();return true;
+    case"pman":pickState.manual=!pickState.manual;pickState.selected=null;renderPicker();return true;
+    case"psel":pickState.selected=EX_LIB[pickState.group][+d.i];renderPicker();return true;
+  }
+  return false;
+}
+function A(a,d,t){if(A2(a,d,t))return;var p=cp(),s=cs();
+  switch(a){
+    case"tab":st.tab=d.v;st.edit=false;if(d.v==="w")st.workoutActive=true;hideMore();sv();window.scrollTo(0,0);break;
+    case"ss":st.si=+d.i;st.r=0;sv();break;
+    case"rr":st.r=+d.i;sv();break;
+    case"ed":st.edit=!st.edit;sv();break;
+    case"adds":M("جلسه جدید",[{k:"n",l:"نام جلسه",v:"جلسه "+(p.sessions.length+1)}],function(r){p.sessions.push({id:U(),name:r.n||"جلسه",ex:[]});st.si=p.sessions.length-1;sv()});break;
+    case"rns":M("تغییر نام جلسه",[{k:"n",l:"نام جلسه",v:s.name}],function(r){if(r.n.trim())s.name=r.n.trim();sv()});break;
+    case"dels":M("حذف جلسه؟",[],function(){if(p.sessions.length<2)return;p.sessions.splice(st.si,1);st.si=0;sv()},{msg:"«"+E(s.name)+"» حذف می‌شود.",okl:"حذف"});break;
+    case"up":case"dn":var i=+d.i,j=a==="up"?i-1:i+1;if(j>=0&&j<s.ex.length){var x=s.ex[i];s.ex[i]=s.ex[j];s.ex[j]=x;sv()}break;
+    case"ex":EM(+d.i);break;
+    case"as":s.ex[+d.i].sets++;sv();break;
+    case"rs":s.ex[+d.i].sets=Math.max(1,s.ex[+d.i].sets-1);sv();break;
+    case"chk":var e=s.ex[+d.i],k=LK(e,d.u),o=st.logs[k]||(st.logs[k]={});o.d=!o.d;t.classList.toggle("on",o.d);
+      if(o.d&&o.w&&o.r){var isPR=checkPR(e,o);if(isPR){setTimeout(function(){alert("🏆 رکورد شخصی جدید!\n"+e.n+": "+epley(+o.w,+o.r)+" kg (۱RM)")},100)}}
+      save();upd();
+      if(o.d){var last=+d.i===s.ex.length-1;var lastSet=last&&(p.type==="cir"?st.r>=p.rounds-1:+d.u>=e.sets-1);if(lastSet){clearInterval(ti);$("timer").classList.remove("on")}else if(p.type==="cir")T(last?p.restRound:p.restEx,last?"استراحت پایان دور":"استراحت");else T(e.rest,"استراحت بین ست‌ها")}break;
+    case"fin":var vol=0,n=0,pre=p.id+"|"+st.week+"|"+s.id+"|";for(var q in st.logs)if(q.indexOf(pre)===0){var l=st.logs[q];if(l.w&&l.r)vol+=(+l.w||0)*(+l.r||0);if(l.d)n++}
+      st.hist.push({d:new Date().toLocaleDateString("fa-IR"),p:p.name,s:s.name,w:st.week,vol:Math.round(vol),n:n});st.tab="d";st.workoutActive=false;clearInterval(ti);$("timer").classList.remove("on");sv();break;
+    case"pa":st.pid=st.progs[+d.i].id;st.si=0;st.r=0;st.tab="w";st.workoutActive=true;sv();window.scrollTo(0,0);break;
+    case"pe":PM(+d.i);break;
+    case"pn":PM(-1);break;
+  }
+}
+
+/* Events */
+function clk(e){
+  var t=e.target.closest("[data-a]");
+  if(t){A(t.dataset.a,t.dataset,t)}
+}
+document.addEventListener("click", clk);
+$("md").addEventListener("click",function(e){if(e.target===this)this.className=""});
+$("moreOverlay").onclick=function(){hideMore()};
+/* Timer */
+var tEnd=0,ti=null;
+function fmt(s){var m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function T(sec,l){if(!sec)return;tEnd=Date.now()+sec*1000;$("tl").textContent=l;$("timer").classList.add("on");clearInterval(ti);tick();ti=setInterval(tick,250)}
+function tick(){var left=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$("tm").textContent=fmt(left);if(left<=0){clearInterval(ti);beep();$("tl").textContent="وقت تمرین!";setTimeout(function(){$("timer").classList.remove("on")},2500)}}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.2;o.start();o.stop(a.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+$("m15").onclick=function(){tEnd+=15000;tick()};
+$("sk").onclick=function(){clearInterval(ti);$("timer").classList.remove("on")};
+/* Init */
+normalizeState();
+$("app").oninput=function(e){var t=e.target;if(t.dataset.k){var o=st.logs[t.dataset.k]||(st.logs[t.dataset.k]={});o[t.dataset.f]=D2(t.value);save();if(t.dataset.f==="w"||t.dataset.f==="r"){var k=t.dataset.k.split("|");var eId=k[3];var ex=cs().ex.filter(function(x){return x.id===eId})[0];if(ex&&o.w&&o.r){var est=epley(+o.w,+o.r);if(est>getPR(ex.n))st.prs[ex.n]=est}}}};
+$("app").onchange=function(e){if(e.target.id==="wk"){st.week=+e.target.value;sv()}};
+render();
+if(!localStorage.getItem("gym5_welcomed")){localStorage.setItem("gym5_welcomed","1");M("خوش آمدی!",[],function(){},{msg:'<div style="text-align:center;padding:10px"><div style="font-size:28px;margin-bottom:8px">💪</div><div style="font-size:16px;font-weight:600;color:var(--ac);margin-bottom:8px">به برنامه تمرین خوش اومدی!</div><div style="font-size:12px;color:var(--tx-2);line-height:1.8">تب «تمرین» را بزن تا جلسه شروع بشه<br>آیکون تم بالا برای تغییر تم (سیستم ← تاریک ← روشن)<br>آیکون ⋮ برای تاریخچه و همگام‌سازی</div></div>',okl:"بزن بریم"})}
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("./sw.js").catch(function(){});
+</script>
+</body>
+</html>
