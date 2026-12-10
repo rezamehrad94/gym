@@ -7,7 +7,7 @@
  * ۳. این کد را آنجا کپی کن
  * ۴. در خط زیر، TOKEN را به یک رمز دلخواه تغییر بده:
  */
-var TOKEN = "CHANGE_ME_TO_A_SECRET_TOKEN";
+var TOKEN = "REZA_M94_MEHRAD";
 
 /**
  * ۵. روی Deploy → New deployment کلیک کن
